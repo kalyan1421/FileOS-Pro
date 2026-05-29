@@ -17,7 +17,6 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.0'
           channel: 'stable'
           cache: true
 
@@ -27,8 +26,8 @@ jobs:
       - name: Run tests
         run: flutter test
 
-      - name: Build Flutter Web (CanvasKit renderer)
-        run: flutter build web --release --web-renderer canvaskit
+      - name: Build Flutter Web
+        run: flutter build web --release
 
       - name: Deploy to Firebase Hosting (Production)
         if: github.ref == 'refs/heads/main'
