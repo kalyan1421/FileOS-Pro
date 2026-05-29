@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "filmos-web",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [".claude/serve_spa.py", "8765"],
+      "port": 8765
+    }
+  ]
+}
