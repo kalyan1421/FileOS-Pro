@@ -1,81 +1,100 @@
 import 'package:flutter/material.dart';
 
+import 'app_colors_dark.dart';
+import 'app_colors_light.dart';
+
+/// Theme-aware color API (Design System v2).
+///
+/// Screens reference `AppColors.accent`, `AppColors.bg0`, etc. exactly as
+/// before — but values now resolve at runtime against the active theme.
+/// Because these are getters (not `const`), they cannot be used inside `const`
+/// expressions.
+///
+/// [setTheme] is called from the app root whenever the active [ThemeMode]
+/// resolves, before the matching [ThemeData] is built.
 class AppColors {
   AppColors._();
 
-  // Background Layers (dark theme) — warm-undertone blacks
-  static const Color bg0 = Color(0xFF0C0A08);
-  static const Color bg1 = Color(0xFF131110);
-  static const Color bg2 = Color(0xFF1A1714);
-  static const Color bg3 = Color(0xFF21201C);
-  static const Color bg4 = Color(0xFF2A2825);
-  static const Color bg5 = Color(0xFF33302C);
+  static bool _isDark = false; // light is primary (Design System v2)
 
-  // Borders — warm-neutral
-  static const Color b1 = Color(0xFF2A2520);
-  static const Color b2 = Color(0xFF352F28);
-  static const Color b3 = Color(0xFF463F36);
+  static void setTheme(Brightness b) => _isDark = b == Brightness.dark;
+  static bool get isDark => _isDark;
 
-  // Text — warm-neutral whites
-  static const Color t1 = Color(0xFFF2EFE8);
-  static const Color t2 = Color(0xFFBDB8AE);
-  static const Color t3 = Color(0xFF7A7068);
-  static const Color t4 = Color(0xFF4A4340);
+  // ── Backgrounds ───────────────────────────────────────────────────────
+  static Color get bg0 => _isDark ? AppColorsDark.bg0 : AppColorsLight.bg0;
+  static Color get bg1 => _isDark ? AppColorsDark.bg1 : AppColorsLight.bg1;
+  static Color get bg2 => _isDark ? AppColorsDark.bg2 : AppColorsLight.bg2;
+  static Color get bg3 => _isDark ? AppColorsDark.bg3 : AppColorsLight.bg3;
+  static Color get bg4 => _isDark ? AppColorsDark.bg4 : AppColorsLight.bg4;
+  static Color get bg5 => _isDark ? AppColorsDark.bg5 : AppColorsLight.bg5;
 
-  // Accent (cinematic amber — Oscar gold)
-  static const Color accent = Color(0xFFD4991A);
-  static const Color accent2 = Color(0xFFE8B830);
-  static const Color accentDark = Color(0xFFA87210);
-  // Use on light/white backgrounds (e.g. print callsheet) — passes WCAG AA 4.5:1
-  static const Color accentOnLight = Color(0xFF9B6708);
+  // ── Borders ───────────────────────────────────────────────────────────
+  static Color get b1 => _isDark ? AppColorsDark.b1 : AppColorsLight.b1;
+  static Color get b2 => _isDark ? AppColorsDark.b2 : AppColorsLight.b2;
+  static Color get b3 => _isDark ? AppColorsDark.b3 : AppColorsLight.b3;
 
-  // Semantic
-  static const Color green = Color(0xFF22D27A);
-  static const Color greenDim = Color(0xFF1A9E5C);
-  static const Color greenBg = Color(0xFF0D1F15);
+  // ── Text ──────────────────────────────────────────────────────────────
+  static Color get t1 => _isDark ? AppColorsDark.t1 : AppColorsLight.t1;
+  static Color get t2 => _isDark ? AppColorsDark.t2 : AppColorsLight.t2;
+  static Color get t3 => _isDark ? AppColorsDark.t3 : AppColorsLight.t3;
+  static Color get t4 => _isDark ? AppColorsDark.t4 : AppColorsLight.t4;
 
-  // Warning/caution — shifted to orange so it stays distinct from brand gold
-  static const Color amber = Color(0xFFF0883A);
-  static const Color amberDim = Color(0xFFC26B26);
-  static const Color amberBg = Color(0xFF261509);
+  // ── Accent ────────────────────────────────────────────────────────────
+  static Color get accent => _isDark ? AppColorsDark.accent : AppColorsLight.accent;
+  static Color get accent2 => _isDark ? AppColorsDark.accent2 : AppColorsLight.accent2;
+  static Color get accentDark =>
+      _isDark ? AppColorsDark.accentDark : AppColorsLight.accentDark;
+  static Color get accentBg => _isDark ? AppColorsDark.accentBg : AppColorsLight.accentBg;
+  static Color get accentOnLight =>
+      _isDark ? AppColorsDark.accentOnLight : AppColorsLight.accentOnLight;
 
-  static const Color red = Color(0xFFF16363);
-  static const Color redDim = Color(0xFFC03030);
-  static const Color redBg = Color(0xFF1F0D0D);
+  // ── Green ─────────────────────────────────────────────────────────────
+  static Color get green => _isDark ? AppColorsDark.green : AppColorsLight.green;
+  static Color get greenDim => _isDark ? AppColorsDark.greenDim : AppColorsLight.greenDim;
+  static Color get greenBg => _isDark ? AppColorsDark.greenBg : AppColorsLight.greenBg;
 
-  static const Color teal = Color(0xFF22D3EE);
-  static const Color tealDim = Color(0xFF0E9DB0);
-  static const Color tealBg = Color(0xFF0A1B1F);
+  // ── Amber ─────────────────────────────────────────────────────────────
+  static Color get amber => _isDark ? AppColorsDark.amber : AppColorsLight.amber;
+  static Color get amberDim => _isDark ? AppColorsDark.amberDim : AppColorsLight.amberDim;
+  static Color get amberBg => _isDark ? AppColorsDark.amberBg : AppColorsLight.amberBg;
 
-  // Department colors
-  static const Color deptBlue = Color(0xFF5B8FFF);
-  static const Color deptCyan = Color(0xFF22D3EE);
-  static const Color deptAmber = Color(0xFFF5BC4E);
-  static const Color deptOrange = Color(0xFFF47C3C);
-  static const Color deptRed = Color(0xFFF16363);
-  static const Color deptPink = Color(0xFFF472B6);
-  static const Color deptPurple = Color(0xFF8B6DFF);
-  static const Color deptGreen = Color(0xFF34D399);
-  static const Color deptTeal = Color(0xFF14B8A6);
+  // ── Red ───────────────────────────────────────────────────────────────
+  static Color get red => _isDark ? AppColorsDark.red : AppColorsLight.red;
+  static Color get redDim => _isDark ? AppColorsDark.redDim : AppColorsLight.redDim;
+  static Color get redBg => _isDark ? AppColorsDark.redBg : AppColorsLight.redBg;
 
-  // Gold (money / budget) — aligned to the brand amber family
-  static const Color gold = Color(0xFFE0A92E);
-  static const Color goldDim = Color(0xFFB88E20);
-  static const Color goldBg = Color(0xFF1F1A08);
+  // ── Teal ──────────────────────────────────────────────────────────────
+  static Color get teal => _isDark ? AppColorsDark.teal : AppColorsLight.teal;
+  static Color get tealDim => _isDark ? AppColorsDark.tealDim : AppColorsLight.tealDim;
+  static Color get tealBg => _isDark ? AppColorsDark.tealBg : AppColorsLight.tealBg;
 
-  static Color statusColor(String status) => switch (status) {
-        'critical' || 'error' => red,
-        'monitor' || 'warning' => amber,
-        'on_track' || 'success' => green,
-        'info' => teal,
-        _ => t3,
-      };
+  // ── Budget / Money — Copper (+ legacy gold aliases) ──────────────────
+  static Color get copper => _isDark ? AppColorsDark.copper : AppColorsLight.copper;
+  static Color get copperDim =>
+      _isDark ? AppColorsDark.copperDim : AppColorsLight.copperDim;
+  static Color get copperBg => _isDark ? AppColorsDark.copperBg : AppColorsLight.copperBg;
+  static Color get gold => _isDark ? AppColorsDark.gold : AppColorsLight.gold;
+  static Color get goldDim => _isDark ? AppColorsDark.goldDim : AppColorsLight.goldDim;
+  static Color get goldBg => _isDark ? AppColorsDark.goldBg : AppColorsLight.goldBg;
 
-  static Color statusBg(String status) => switch (status) {
-        'critical' || 'error' => redBg,
-        'monitor' || 'warning' => amberBg,
-        'on_track' || 'success' => greenBg,
-        'info' => tealBg,
-        _ => bg3,
-      };
+  // ── Department palette ────────────────────────────────────────────────
+  static Color get deptBlue => _isDark ? AppColorsDark.deptBlue : AppColorsLight.deptBlue;
+  static Color get deptCyan => _isDark ? AppColorsDark.deptCyan : AppColorsLight.deptCyan;
+  static Color get deptAmber =>
+      _isDark ? AppColorsDark.deptAmber : AppColorsLight.deptAmber;
+  static Color get deptOrange =>
+      _isDark ? AppColorsDark.deptOrange : AppColorsLight.deptOrange;
+  static Color get deptRed => _isDark ? AppColorsDark.deptRed : AppColorsLight.deptRed;
+  static Color get deptPink => _isDark ? AppColorsDark.deptPink : AppColorsLight.deptPink;
+  static Color get deptPurple =>
+      _isDark ? AppColorsDark.deptPurple : AppColorsLight.deptPurple;
+  static Color get deptGreen =>
+      _isDark ? AppColorsDark.deptGreen : AppColorsLight.deptGreen;
+  static Color get deptTeal => _isDark ? AppColorsDark.deptTeal : AppColorsLight.deptTeal;
+
+  // ── Status helpers ────────────────────────────────────────────────────
+  static Color statusColor(String s) =>
+      _isDark ? AppColorsDark.statusColor(s) : AppColorsLight.statusColor(s);
+  static Color statusBg(String s) =>
+      _isDark ? AppColorsDark.statusBg(s) : AppColorsLight.statusBg(s);
 }

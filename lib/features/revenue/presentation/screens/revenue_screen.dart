@@ -194,11 +194,13 @@ class _PLHero extends StatelessWidget {
                     widthFactor: 1 / 1.5,
                     child: Align(
                       alignment: Alignment.centerRight,
-                      child: Container(
-                        width: 2,
-                        height: 18,
-                        margin: const EdgeInsets.only(top: -2),
-                        color: AppColors.t1,
+                      child: Transform.translate(
+                        offset: const Offset(0, -2),
+                        child: Container(
+                          width: 2,
+                          height: 18,
+                          color: AppColors.t1,
+                        ),
                       ),
                     ),
                   ),
@@ -296,12 +298,7 @@ class _Stat extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.bg3,
         borderRadius: AppRadius.md_,
-        border: Border(
-          top: BorderSide(color: color, width: 2),
-          left: const BorderSide(color: AppColors.b1),
-          right: const BorderSide(color: AppColors.b1),
-          bottom: const BorderSide(color: AppColors.b1),
-        ),
+        border: Border.all(color: color),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -446,7 +443,7 @@ class _BoSummaryCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          const Divider(color: AppColors.b1, height: 1),
+          Divider(color: AppColors.b1, height: 1),
           const SizedBox(height: 8),
           for (final t in snap.territories.take(6)) ...[
             Padding(
@@ -524,7 +521,7 @@ class _TimelineChart extends StatelessWidget {
                   show: true,
                   drawVerticalLine: false,
                   horizontalInterval: maxY / 4,
-                  getDrawingHorizontalLine: (_) => const FlLine(
+                  getDrawingHorizontalLine: (_) => FlLine(
                       color: AppColors.b1, strokeWidth: 0.6),
                 ),
                 titlesData: FlTitlesData(
@@ -571,7 +568,7 @@ class _TimelineChart extends StatelessWidget {
                 extraLinesData: ExtraLinesData(horizontalLines: [
                   HorizontalLine(
                     y: breakeven,
-                    color: AppColors.red.withOpacity(0.7),
+                    color: AppColors.red.withValues(alpha: 0.7),
                     strokeWidth: 1.5,
                     dashArray: const [4, 4],
                     label: HorizontalLineLabel(
@@ -604,8 +601,8 @@ class _TimelineChart extends StatelessWidget {
                       show: true,
                       gradient: LinearGradient(
                         colors: [
-                          AppColors.green.withOpacity(0.3),
-                          AppColors.green.withOpacity(0),
+                          AppColors.green.withValues(alpha: 0.3),
+                          AppColors.green.withValues(alpha: 0),
                         ],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
@@ -618,7 +615,7 @@ class _TimelineChart extends StatelessWidget {
                     getTooltipColor: (_) => AppColors.bg4,
                     tooltipRoundedRadius: AppRadius.sm,
                     tooltipBorder:
-                        const BorderSide(color: AppColors.b2),
+                        BorderSide(color: AppColors.b2),
                     getTooltipItems: (touched) => touched
                         .map((spot) {
                           final idx = spots.indexOf(spot);

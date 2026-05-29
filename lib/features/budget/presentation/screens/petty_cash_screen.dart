@@ -171,12 +171,7 @@ class _Money extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.bg3,
           borderRadius: AppRadius.md_,
-          border: Border(
-            top: BorderSide(color: color, width: 2),
-            left: const BorderSide(color: AppColors.b1),
-            right: const BorderSide(color: AppColors.b1),
-            bottom: const BorderSide(color: AppColors.b1),
-          ),
+          border: Border.all(color: color),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,10 +197,10 @@ class _OcrInfoCard extends StatelessWidget {
           Container(
             width: 36, height: 36,
             decoration: BoxDecoration(
-              color: AppColors.accent.withOpacity(0.15),
+              color: AppColors.accent.withValues(alpha: 0.15),
               borderRadius: AppRadius.md_,
             ),
-            child: const Icon(Icons.document_scanner_rounded,
+            child: Icon(Icons.document_scanner_rounded,
                 color: AppColors.accent, size: 18),
           ),
           const SizedBox(width: 12),
@@ -247,7 +242,7 @@ class _RecentExpensesCard extends ConsumerWidget {
           for (var i = 0; i < pc.recentExpenses.length; i++) ...[
             _ExpenseTile(expense: pc.recentExpenses[i]),
             if (i < pc.recentExpenses.length - 1)
-              const Divider(color: AppColors.b1, height: 1),
+              Divider(color: AppColors.b1, height: 1),
           ],
         ],
       ),
@@ -276,7 +271,7 @@ class _ExpenseTile extends ConsumerWidget {
           Container(
             width: 32, height: 32,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
+              color: color.withValues(alpha: 0.12),
               borderRadius: AppRadius.sm_,
             ),
             child: Icon(_iconFor(expense.category), color: color, size: 15),
@@ -292,7 +287,7 @@ class _ExpenseTile extends ConsumerWidget {
                         style: AppTextStyles.label),
                     const SizedBox(width: 6),
                     if (expense.ocrExtracted)
-                      FBadge('OCR', variant: BadgeVariant.info),
+                      const FBadge('OCR', variant: BadgeVariant.info),
                   ],
                 ),
                 if (expense.vendorName != null)
@@ -320,7 +315,7 @@ class _ExpenseTile extends ConsumerWidget {
             const SizedBox(width: 8),
             IconButton(
               tooltip: 'Approve',
-              icon: const Icon(AppIcons.approve,
+              icon: Icon(AppIcons.approve,
                   color: AppColors.green, size: 16),
               onPressed: () =>
                   ref.read(budgetProvider.notifier).approveExpense(expense.id),
@@ -438,7 +433,7 @@ class _SubmitReceiptSheetState
                           color: AppColors.bg4,
                           borderRadius: AppRadius.sm_,
                         ),
-                        child: const Icon(Icons.add_a_photo_rounded,
+                        child: Icon(Icons.add_a_photo_rounded,
                             color: AppColors.t3),
                       ),
                       const SizedBox(width: 12),
@@ -469,7 +464,7 @@ class _SubmitReceiptSheetState
                         selected: _category == c,
                         onSelected: (_) => setState(() => _category = c),
                         backgroundColor: AppColors.bg3,
-                        selectedColor: AppColors.accent.withOpacity(0.2),
+                        selectedColor: AppColors.accent.withValues(alpha: 0.2),
                         labelStyle: AppTextStyles.labelXs.copyWith(
                           fontSize: 10,
                           letterSpacing: 0.4,
@@ -481,7 +476,7 @@ class _SubmitReceiptSheetState
                           borderRadius: AppRadius.pill_,
                           side: BorderSide(
                             color: _category == c
-                                ? AppColors.accent.withOpacity(0.4)
+                                ? AppColors.accent.withValues(alpha: 0.4)
                                 : AppColors.b2,
                           ),
                         ),

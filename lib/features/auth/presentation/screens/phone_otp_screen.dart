@@ -70,7 +70,7 @@ class _PhoneOtpScreenState extends ConsumerState<PhoneOtpScreen> {
                 children: [
                   IconButton(
                     onPressed: () => context.pop(),
-                    icon: const Icon(Icons.arrow_back_rounded,
+                    icon: Icon(Icons.arrow_back_rounded,
                         color: AppColors.t2, size: 20),
                     padding: EdgeInsets.zero,
                     alignment: Alignment.centerLeft,
@@ -173,11 +173,11 @@ class _OtpBox extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           enabledBorder: OutlineInputBorder(
             borderRadius: AppRadius.md_,
-            borderSide: const BorderSide(color: AppColors.b2),
+            borderSide: BorderSide(color: AppColors.b2),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: AppRadius.md_,
-            borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
+            borderSide: BorderSide(color: AppColors.accent, width: 1.5),
           ),
         ),
       ),

@@ -27,7 +27,7 @@ class _MoreItem {
 class MoreSheet extends ConsumerWidget {
   const MoreSheet({super.key});
 
-  static const _items = <_MoreItem>[
+  static final _items = <_MoreItem>[
     _MoreItem(
       label: 'Revenue & P&L',
       subtitle: 'Live break-even, deals, box office',
@@ -96,9 +96,9 @@ class MoreSheet extends ConsumerWidget {
       expand: false,
       builder: (_, scrollController) {
         return Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.bg1,
-            borderRadius: BorderRadius.vertical(
+            borderRadius: const BorderRadius.vertical(
               top: Radius.circular(AppRadius.xxl),
             ),
           ),
@@ -135,15 +135,15 @@ class MoreSheet extends ConsumerWidget {
                     ),
                     IconButton(
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(Icons.close_rounded,
+                      icon: Icon(Icons.close_rounded,
                           color: AppColors.t3, size: 22),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 4),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Divider(color: AppColors.b1, height: 1),
               ),
               Expanded(
@@ -173,9 +173,9 @@ class MoreSheet extends ConsumerWidget {
                             ),
                             alignment: Alignment.center,
                             child: Text(
-                              ((auth.displayName ?? '?').isEmpty
-                                      ? '?'
-                                      : auth.displayName![0])
+                              (auth.displayName?.isNotEmpty == true
+                                      ? auth.displayName![0]
+                                      : '?')
                                   .toUpperCase(),
                               style: AppTextStyles.label
                                   .copyWith(color: AppColors.gold),
@@ -256,9 +256,9 @@ class _Tile extends StatelessWidget {
               Container(
                 width: 44, height: 44,
                 decoration: BoxDecoration(
-                  color: item.color.withOpacity(0.15),
+                  color: item.color.withValues(alpha: 0.15),
                   borderRadius: AppRadius.md_,
-                  border: Border.all(color: item.color.withOpacity(0.25)),
+                  border: Border.all(color: item.color.withValues(alpha: 0.25)),
                 ),
                 child: Icon(item.icon, color: item.color, size: 20),
               ),
@@ -277,7 +277,7 @@ class _Tile extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded,
+              Icon(Icons.chevron_right_rounded,
                   color: AppColors.t3, size: 20),
             ],
           ),

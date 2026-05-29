@@ -195,10 +195,10 @@ class _Chip extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: active ? color.withOpacity(0.15) : AppColors.bg2,
+            color: active ? color.withValues(alpha: 0.15) : AppColors.bg2,
             borderRadius: AppRadius.pill_,
             border: Border.all(
-              color: active ? color.withOpacity(0.4) : AppColors.b2,
+              color: active ? color.withValues(alpha: 0.4) : AppColors.b2,
             ),
           ),
           child: Row(
@@ -212,7 +212,7 @@ class _Chip extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(
-                  color: active ? color.withOpacity(0.2) : AppColors.bg4,
+                  color: active ? color.withValues(alpha: 0.2) : AppColors.bg4,
                   borderRadius: AppRadius.pill_,
                 ),
                 child: Text('$count',
@@ -243,7 +243,7 @@ class _PendingApprovalsRow extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Icon(AppIcons.alert, color: AppColors.amber, size: 16),
+              Icon(AppIcons.alert, color: AppColors.amber, size: 16),
               const SizedBox(width: 8),
               Text('Awaiting your approval (${pending.length})',
                   style: AppTextStyles.h3.copyWith(fontSize: 14)),
@@ -255,7 +255,7 @@ class _PendingApprovalsRow extends ConsumerWidget {
           for (final po in pending) ...[
             _PendingTile(po: po),
             if (po != pending.last)
-              const Divider(color: AppColors.b1, height: 12),
+              Divider(color: AppColors.b1, height: 12),
           ],
         ],
       ),
@@ -312,13 +312,13 @@ class _PendingTile extends ConsumerWidget {
         const SizedBox(width: 12),
         IconButton(
           tooltip: 'Reject',
-          icon: const Icon(AppIcons.reject,
+          icon: Icon(AppIcons.reject,
               color: AppColors.red, size: 18),
           onPressed: () => _reject(context, ref),
         ),
         IconButton(
           tooltip: 'Approve',
-          icon: const Icon(AppIcons.approve,
+          icon: Icon(AppIcons.approve,
               color: AppColors.green, size: 18),
           onPressed: () => _approve(context, ref),
         ),
@@ -404,7 +404,7 @@ class _PoListItem extends StatelessWidget {
                           color: AppColors.redBg,
                           borderRadius: AppRadius.sm_,
                           border: Border.all(
-                              color: AppColors.red.withOpacity(0.3)),
+                              color: AppColors.red.withValues(alpha: 0.3)),
                         ),
                         child: Text('✗ ${po.rejectionNote}',
                             style: AppTextStyles.bodySm

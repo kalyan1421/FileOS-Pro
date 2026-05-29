@@ -23,8 +23,8 @@ class BudgetTable extends ConsumerWidget {
     final isMobile = Responsive.isMobile(context);
     if (isMobile) {
       if (heads.isEmpty) {
-        return const Padding(
-          padding: EdgeInsets.all(24),
+        return Padding(
+          padding: const EdgeInsets.all(24),
           child: Text('No departments match these filters.',
               style: TextStyle(color: AppColors.t3)),
         );
@@ -52,8 +52,8 @@ class BudgetTable extends ConsumerWidget {
             for (var i = 0; i < heads.length; i++)
               _Row(head: heads[i], index: i),
             if (heads.isEmpty)
-              const Padding(
-                padding: EdgeInsets.all(24),
+              Padding(
+                padding: const EdgeInsets.all(24),
                 child: Text('No departments match these filters.',
                     style: TextStyle(color: AppColors.t3)),
               ),
@@ -94,7 +94,7 @@ class _MobileCard extends StatelessWidget {
               Container(
                 width: 36, height: 36,
                 decoration: BoxDecoration(
-                  color: head.color.withOpacity(0.15),
+                  color: head.color.withValues(alpha: 0.15),
                   borderRadius: AppRadius.sm_,
                 ),
                 child: Icon(head.icon, color: head.color, size: 18),
@@ -215,8 +215,8 @@ class _Header extends StatelessWidget {
     return Container(
       color: AppColors.bg3,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-      child: Row(
-        children: const [
+      child: const Row(
+        children: [
           _Cell(label: 'Department', flex: 5),
           _Cell(label: 'Code', flex: 3),
           _Cell(label: 'Allocated', flex: 3, end: true),
@@ -287,7 +287,7 @@ class _RowState extends ConsumerState<_Row> {
         duration: const Duration(milliseconds: 100),
         color: _hovered
             ? AppColors.bg4
-            : (widget.index.isEven ? Colors.transparent : AppColors.bg3.withOpacity(0.25)),
+            : (widget.index.isEven ? Colors.transparent : AppColors.bg3.withValues(alpha: 0.25)),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           children: [
@@ -299,7 +299,7 @@ class _RowState extends ConsumerState<_Row> {
                   Container(
                     width: 26, height: 26,
                     decoration: BoxDecoration(
-                      color: h.color.withOpacity(0.15),
+                      color: h.color.withValues(alpha: 0.15),
                       borderRadius: AppRadius.sm_,
                     ),
                     child: Icon(h.icon, color: h.color, size: 13),

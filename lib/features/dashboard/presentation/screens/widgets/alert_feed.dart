@@ -36,7 +36,7 @@ class AlertFeed extends StatelessWidget {
             for (var i = 0; i < alerts.length; i++) ...[
               _AlertTile(alert: alerts[i]),
               if (i < alerts.length - 1)
-                const Divider(color: AppColors.b1, height: 1),
+                Divider(color: AppColors.b1, height: 1),
             ],
         ],
       ),
@@ -74,7 +74,7 @@ class _AlertTile extends StatelessWidget {
             width: 28,
             height: 28,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha: 0.15),
               borderRadius: AppRadius.sm_,
             ),
             child: Icon(icon, color: color, size: 14),
@@ -109,7 +109,7 @@ class _AlertTile extends StatelessWidget {
                             style: AppTextStyles.label
                                 .copyWith(color: AppColors.accent)),
                         const SizedBox(width: 4),
-                        const Icon(Icons.arrow_forward_rounded,
+                        Icon(Icons.arrow_forward_rounded,
                             size: 12, color: AppColors.accent),
                       ],
                     ),

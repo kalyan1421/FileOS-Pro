@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/theme_mode_provider.dart';
 import '../../../auth/presentation/providers/auth_notifier.dart';
 
 class TopBar extends ConsumerWidget {
@@ -45,7 +46,7 @@ class TopBar extends ConsumerWidget {
     final auth = ref.watch(authNotifierProvider);
     return Container(
       height: 56,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.bg1,
         border: Border(bottom: BorderSide(color: AppColors.b1)),
       ),
@@ -54,8 +55,7 @@ class TopBar extends ConsumerWidget {
         children: [
           IconButton(
             onPressed: onMenuTap,
-            icon: const Icon(Icons.menu_rounded,
-                color: AppColors.t2, size: 20),
+            icon: Icon(Icons.menu_rounded, color: AppColors.t2, size: 20),
             tooltip: 'Toggle sidebar',
           ),
           const SizedBox(width: 4),
@@ -65,14 +65,13 @@ class TopBar extends ConsumerWidget {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: const [
+                children: [
                   _StatusChip(label: 'Day 12/45', color: AppColors.green),
-                  SizedBox(width: 6),
-                  _StatusChip(
-                      label: '₹2.4Cr / ₹8.5Cr', color: AppColors.gold),
-                  SizedBox(width: 6),
+                  const SizedBox(width: 6),
+                  _StatusChip(label: '₹2.4Cr / ₹8.5Cr', color: AppColors.copper),
+                  const SizedBox(width: 6),
                   _StatusChip(label: '34 / 120 scenes', color: AppColors.accent),
-                  SizedBox(width: 6),
+                  const SizedBox(width: 6),
                   _StatusChip(label: '3 alerts', color: AppColors.red),
                 ],
               ),
@@ -86,10 +85,8 @@ class TopBar extends ConsumerWidget {
               style: AppTextStyles.bodySm,
               decoration: InputDecoration(
                 hintText: 'Search…',
-                hintStyle:
-                    AppTextStyles.bodySm.copyWith(color: AppColors.t3),
-                prefixIcon: const Icon(AppIcons.search,
-                    color: AppColors.t3, size: 16),
+                hintStyle: AppTextStyles.bodySm.copyWith(color: AppColors.t3),
+                prefixIcon: Icon(AppIcons.search, color: AppColors.t3, size: 16),
                 prefixIconConstraints:
                     const BoxConstraints(minWidth: 32, minHeight: 16),
                 contentPadding:
@@ -99,24 +96,45 @@ class TopBar extends ConsumerWidget {
                 isDense: true,
                 border: OutlineInputBorder(
                   borderRadius: AppRadius.md_,
-                  borderSide: const BorderSide(color: AppColors.b2),
+                  borderSide: BorderSide(color: AppColors.b2),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: AppRadius.md_,
-                  borderSide: const BorderSide(color: AppColors.b2),
+                  borderSide: BorderSide(color: AppColors.b2),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: AppRadius.md_,
-                  borderSide:
-                      const BorderSide(color: AppColors.accent, width: 1.5),
+                  borderSide: BorderSide(color: AppColors.accent, width: 1.5),
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 8),
+          const _ThemeToggle(),
+          const SizedBox(width: 8),
           _UserMenu(auth: auth),
         ],
       ),
+    );
+  }
+}
+
+class _ThemeToggle extends ConsumerWidget {
+  const _ThemeToggle();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mode = ref.watch(themeModeProvider);
+    final isDark = mode == ThemeMode.dark;
+    return IconButton(
+      onPressed: () => ref.read(themeModeProvider.notifier).state =
+          isDark ? ThemeMode.light : ThemeMode.dark,
+      icon: Icon(
+        isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+        color: AppColors.t2,
+        size: 18,
+      ),
+      tooltip: isDark ? 'Switch to light' : 'Switch to dark',
     );
   }
 }
@@ -131,9 +149,9 @@ class _StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: AppRadius.pill_,
-        border: Border.all(color: color.withOpacity(0.25)),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
       child: Text(label,
           style: AppTextStyles.labelXs.copyWith(
@@ -156,7 +174,7 @@ class _UserMenu extends ConsumerWidget {
       color: AppColors.bg2,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.md_,
-        side: const BorderSide(color: AppColors.b2),
+        side: BorderSide(color: AppColors.b2),
       ),
       itemBuilder: (_) => [
         PopupMenuItem(
@@ -167,12 +185,11 @@ class _UserMenu extends ConsumerWidget {
               Text(auth.displayName ?? 'User', style: AppTextStyles.label),
               if (auth.role != null)
                 Text(auth.role!.label,
-                    style: AppTextStyles.bodySm
-                        .copyWith(color: AppColors.t3)),
+                    style: AppTextStyles.bodySm.copyWith(color: AppColors.t3)),
               if (auth.demoMode)
                 Text('Demo mode',
-                    style: AppTextStyles.labelXs
-                        .copyWith(color: AppColors.amber)),
+                    style:
+                        AppTextStyles.labelXs.copyWith(color: AppColors.amber)),
             ],
           ),
         ),
@@ -199,9 +216,9 @@ class _UserMenu extends ConsumerWidget {
               radius: 12,
               backgroundColor: AppColors.accent,
               child: Text(
-                ((auth.displayName ?? '?').isEmpty
-                        ? '?'
-                        : auth.displayName![0])
+                (auth.displayName?.isNotEmpty == true
+                        ? auth.displayName![0]
+                        : '?')
                     .toUpperCase(),
                 style: AppTextStyles.labelXs.copyWith(
                   color: Colors.white,
@@ -211,7 +228,7 @@ class _UserMenu extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 6),
-            const Icon(Icons.keyboard_arrow_down_rounded,
+            Icon(Icons.keyboard_arrow_down_rounded,
                 size: 14, color: AppColors.t3),
           ],
         ),

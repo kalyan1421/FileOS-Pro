@@ -90,7 +90,7 @@ class TodayCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.movie_filter_rounded,
+                Icon(Icons.movie_filter_rounded,
                     color: AppColors.t3, size: 14),
                 const SizedBox(width: 8),
                 Expanded(
@@ -110,10 +110,10 @@ class TodayCard extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: AppColors.accent.withOpacity(0.12),
+                                color: AppColors.accent.withValues(alpha: 0.12),
                                 borderRadius: AppRadius.sm_,
                                 border: Border.all(
-                                    color: AppColors.accent.withOpacity(0.3)),
+                                    color: AppColors.accent.withValues(alpha: 0.3)),
                               ),
                               child: Text('Sc $s',
                                   style: AppTextStyles.label
@@ -131,7 +131,7 @@ class TodayCard extends StatelessWidget {
             const SizedBox(height: 10),
             Row(
               children: [
-                const Icon(Icons.wb_sunny_rounded,
+                Icon(Icons.wb_sunny_rounded,
                     color: AppColors.amber, size: 14),
                 const SizedBox(width: 6),
                 Text(today.weather!,
@@ -167,7 +167,7 @@ class _Row extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.15),
+            color: color.withValues(alpha: 0.15),
             borderRadius: AppRadius.sm_,
           ),
           child: Icon(icon, color: color, size: 16),

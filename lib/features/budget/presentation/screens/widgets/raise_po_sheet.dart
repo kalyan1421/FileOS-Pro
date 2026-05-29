@@ -196,7 +196,7 @@ class _RaisePoSheetState extends ConsumerState<RaisePoSheet> {
                           selected: _urgency == u,
                           onSelected: (_) => setState(() => _urgency = u),
                           backgroundColor: AppColors.bg3,
-                          selectedColor: _urgencyColor(u).withOpacity(0.2),
+                          selectedColor: _urgencyColor(u).withValues(alpha: 0.2),
                           labelStyle: AppTextStyles.labelXs.copyWith(
                             fontSize: 10,
                             letterSpacing: 0.6,
@@ -208,7 +208,7 @@ class _RaisePoSheetState extends ConsumerState<RaisePoSheet> {
                             borderRadius: AppRadius.pill_,
                             side: BorderSide(
                                 color: _urgency == u
-                                    ? _urgencyColor(u).withOpacity(0.4)
+                                    ? _urgencyColor(u).withValues(alpha: 0.4)
                                     : AppColors.b2),
                           ),
                           showCheckmark: false,
@@ -270,9 +270,9 @@ class _Dropdown<T> extends StatelessWidget {
         Text(label, style: AppTextStyles.labelSm),
         const SizedBox(height: 5),
         DropdownButtonFormField<T>(
-          value: value,
+          initialValue: value,
           isExpanded: true,
-          icon: const Icon(Icons.keyboard_arrow_down_rounded,
+          icon: Icon(Icons.keyboard_arrow_down_rounded,
               color: AppColors.t3),
           dropdownColor: AppColors.bg3,
           style: AppTextStyles.body,
@@ -283,11 +283,11 @@ class _Dropdown<T> extends StatelessWidget {
                 const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             enabledBorder: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
-                borderSide: const BorderSide(color: AppColors.b2)),
+                borderSide: BorderSide(color: AppColors.b2)),
             focusedBorder: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
                 borderSide:
-                    const BorderSide(color: AppColors.accent, width: 1.5)),
+                    BorderSide(color: AppColors.accent, width: 1.5)),
           ),
           items: items,
           onChanged: onChanged,

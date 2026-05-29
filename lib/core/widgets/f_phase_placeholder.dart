@@ -40,10 +40,10 @@ class FPhasePlaceholder extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: AppColors.accent.withOpacity(0.15),
+                  color: AppColors.accent.withValues(alpha: 0.15),
                   borderRadius: AppRadius.md_,
                   border: Border.all(
-                      color: AppColors.accent.withOpacity(0.3)),
+                      color: AppColors.accent.withValues(alpha: 0.3)),
                 ),
                 child: Icon(icon, color: AppColors.accent, size: 24),
               ),
@@ -80,8 +80,8 @@ class FPhasePlaceholder extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Padding(
-                      padding: EdgeInsets.only(top: 4),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
                       child: Icon(AppIcons.success,
                           size: 14, color: AppColors.accent),
                     ),

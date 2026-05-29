@@ -62,7 +62,7 @@ class _FTableRowState extends State<FTableRow> {
               ? AppColors.bg4
               : (widget.index % 2 == 0
                   ? Colors.transparent
-                  : AppColors.bg3.withOpacity(0.3)),
+                  : AppColors.bg3.withValues(alpha: 0.3)),
           padding: AppSpacing.listItemPadding,
           child: Row(
             children: [

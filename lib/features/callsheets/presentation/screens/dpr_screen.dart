@@ -233,10 +233,10 @@ class _HeaderCard extends StatelessWidget {
           Container(
             width: 44, height: 44,
             decoration: BoxDecoration(
-              color: AppColors.accent.withOpacity(0.15),
+              color: AppColors.accent.withValues(alpha: 0.15),
               borderRadius: AppRadius.md_,
             ),
-            child: const Icon(AppIcons.receipt, color: AppColors.accent),
+            child: Icon(AppIcons.receipt, color: AppColors.accent),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -279,7 +279,7 @@ class _HeaderCard extends StatelessWidget {
                     minHeight: 5,
                     backgroundColor: AppColors.bg4,
                     valueColor:
-                        const AlwaysStoppedAnimation(AppColors.accent),
+                        AlwaysStoppedAnimation(AppColors.accent),
                   ),
                 ),
               ],
@@ -363,12 +363,7 @@ class _TimeBox extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.bg3,
               borderRadius: AppRadius.md_,
-              border: Border(
-                top: BorderSide(color: color, width: 2),
-                left: const BorderSide(color: AppColors.b1),
-                right: const BorderSide(color: AppColors.b1),
-                bottom: const BorderSide(color: AppColors.b1),
-              ),
+              border: Border.all(color: color),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -382,7 +377,7 @@ class _TimeBox extends StatelessWidget {
                     Text(value != null ? fmtTime(value!) : '—',
                         style: AppTextStyles.metricMd.copyWith(fontSize: 18)),
                     const SizedBox(width: 6),
-                    const Icon(Icons.edit_rounded,
+                    Icon(Icons.edit_rounded,
                         color: AppColors.t3, size: 12),
                   ],
                 ),
@@ -408,12 +403,7 @@ class _LunchBox extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.bg3,
           borderRadius: AppRadius.md_,
-          border: Border(
-            top: const BorderSide(color: AppColors.deptPurple, width: 2),
-            left: const BorderSide(color: AppColors.b1),
-            right: const BorderSide(color: AppColors.b1),
-            bottom: const BorderSide(color: AppColors.b1),
-          ),
+          border: Border.all(color: AppColors.deptPurple),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -431,7 +421,7 @@ class _LunchBox extends StatelessWidget {
                   onPressed: () => onUpdate(dpr.copyWith(
                       lunchBreakMinutes:
                           (dpr.lunchBreakMinutes - 5).clamp(0, 999))),
-                  icon: const Icon(Icons.remove_rounded,
+                  icon: Icon(Icons.remove_rounded,
                       color: AppColors.t2, size: 16),
                 ),
                 Expanded(
@@ -445,7 +435,7 @@ class _LunchBox extends StatelessWidget {
                   constraints: const BoxConstraints(),
                   onPressed: () => onUpdate(dpr.copyWith(
                       lunchBreakMinutes: dpr.lunchBreakMinutes + 5)),
-                  icon: const Icon(Icons.add_rounded,
+                  icon: Icon(Icons.add_rounded,
                       color: AppColors.t2, size: 16),
                 ),
               ],
@@ -510,7 +500,7 @@ class _ScenesCard extends StatelessWidget {
               setPages: (p) => _setPages(dpr.sceneOutcomes[i], p),
             ),
             if (i < dpr.sceneOutcomes.length - 1)
-              const Divider(color: AppColors.b1, height: 16),
+              Divider(color: AppColors.b1, height: 16),
           ],
         ],
       ),
@@ -584,7 +574,7 @@ class _SceneRow extends StatelessWidget {
                         selected: outcome.status == s,
                         onSelected: (_) => setStatus(s),
                         backgroundColor: AppColors.bg3,
-                        selectedColor: _color(s).withOpacity(0.2),
+                        selectedColor: _color(s).withValues(alpha: 0.2),
                         labelStyle: AppTextStyles.labelXs.copyWith(
                           fontSize: 10,
                           letterSpacing: 0.4,
@@ -596,7 +586,7 @@ class _SceneRow extends StatelessWidget {
                           borderRadius: AppRadius.pill_,
                           side: BorderSide(
                             color: outcome.status == s
-                                ? _color(s).withOpacity(0.4)
+                                ? _color(s).withValues(alpha: 0.4)
                                 : AppColors.b2,
                           ),
                         ),
@@ -624,7 +614,7 @@ class _SceneRow extends StatelessWidget {
                       constraints: const BoxConstraints(),
                       onPressed: () =>
                           setPages((outcome.pagesShot - 0.5).clamp(0, 99)),
-                      icon: const Icon(Icons.remove_rounded,
+                      icon: Icon(Icons.remove_rounded,
                           color: AppColors.t3, size: 14),
                     ),
                     SizedBox(
@@ -638,7 +628,7 @@ class _SceneRow extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                       onPressed: () => setPages(outcome.pagesShot + 0.5),
-                      icon: const Icon(Icons.add_rounded,
+                      icon: Icon(Icons.add_rounded,
                           color: AppColors.t3, size: 14),
                     ),
                   ],
@@ -734,16 +724,16 @@ class _TextArea extends StatelessWidget {
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             border: OutlineInputBorder(
               borderRadius: AppRadius.md_,
-              borderSide: const BorderSide(color: AppColors.b1),
+              borderSide: BorderSide(color: AppColors.b1),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: AppRadius.md_,
-              borderSide: const BorderSide(color: AppColors.b2),
+              borderSide: BorderSide(color: AppColors.b2),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: AppRadius.md_,
               borderSide:
-                  const BorderSide(color: AppColors.accent, width: 1.5),
+                  BorderSide(color: AppColors.accent, width: 1.5),
             ),
           ),
         ),
@@ -773,13 +763,14 @@ class _SignatureCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const FSectionHeader(
-                title: '1st AD signature',
-                subtitle: 'Sign here, then send PDF to producer',
+              const Expanded(
+                child: FSectionHeader(
+                  title: '1st AD signature',
+                  subtitle: 'Sign here, then send PDF to producer',
+                ),
               ),
-              const Spacer(),
               if (dpr.signedAt != null)
-                FBadge('SIGNED', variant: BadgeVariant.success),
+                const FBadge('SIGNED', variant: BadgeVariant.success),
               const SizedBox(width: 6),
               TextButton.icon(
                 onPressed: () {

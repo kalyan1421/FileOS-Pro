@@ -50,7 +50,7 @@ class LocationsScreen extends StatefulWidget {
 class _LocationsScreenState extends State<LocationsScreen> {
   String? _typeFilter;
 
-  static const _locations = <_Location>[
+  static final _locations = <_Location>[
     _Location(
       name: 'Annapurna Studios — Floor 3',
       type: 'studio',
@@ -59,8 +59,8 @@ class _LocationsScreenState extends State<LocationsScreen> {
       dailyCost: 350000,
       scenesScheduled: 12,
       permits: [
-        _Permit('Studio rental contract', _PermitStatus.approved),
-        _Permit('Fire safety', _PermitStatus.approved),
+        const _Permit('Studio rental contract', _PermitStatus.approved),
+        const _Permit('Fire safety', _PermitStatus.approved),
       ],
       photoSwatch: [AppColors.deptBlue, AppColors.deptCyan, AppColors.accent],
     ),
@@ -72,7 +72,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
       dailyCost: 280000,
       scenesScheduled: 18,
       permits: [
-        _Permit('Studio booking', _PermitStatus.approved),
+        const _Permit('Studio booking', _PermitStatus.approved),
       ],
       photoSwatch: [AppColors.deptOrange, AppColors.gold, AppColors.deptAmber],
     ),
@@ -84,10 +84,10 @@ class _LocationsScreenState extends State<LocationsScreen> {
       dailyCost: 180000,
       scenesScheduled: 8,
       permits: [
-        _Permit('Local police NOC', _PermitStatus.approved, expiresIn: '12 days'),
-        _Permit('Coast guard permission', _PermitStatus.expiring,
+        const _Permit('Local police NOC', _PermitStatus.approved, expiresIn: '12 days'),
+        const _Permit('Coast guard permission', _PermitStatus.expiring,
             expiresIn: '5 days'),
-        _Permit('Beach authority', _PermitStatus.approved),
+        const _Permit('Beach authority', _PermitStatus.approved),
       ],
       photoSwatch: [AppColors.deptCyan, AppColors.accent, AppColors.deptTeal],
     ),
@@ -99,9 +99,9 @@ class _LocationsScreenState extends State<LocationsScreen> {
       dailyCost: 120000,
       scenesScheduled: 4,
       permits: [
-        _Permit('Forest department', _PermitStatus.pending, expiresIn: '—'),
-        _Permit('Traffic police', _PermitStatus.notApplied),
-        _Permit('Tribal council', _PermitStatus.notApplied),
+        const _Permit('Forest department', _PermitStatus.pending, expiresIn: '—'),
+        const _Permit('Traffic police', _PermitStatus.notApplied),
+        const _Permit('Tribal council', _PermitStatus.notApplied),
       ],
       photoSwatch: [AppColors.deptGreen, AppColors.green, AppColors.deptTeal],
     ),
@@ -113,10 +113,10 @@ class _LocationsScreenState extends State<LocationsScreen> {
       dailyCost: 60000,
       scenesScheduled: 2,
       permits: [
-        _Permit('GHMC permission', _PermitStatus.expired,
+        const _Permit('GHMC permission', _PermitStatus.expired,
             expiresIn: 'Expired 8 days ago'),
-        _Permit('Archaeological Survey', _PermitStatus.notApplied),
-        _Permit('Traffic police', _PermitStatus.notApplied),
+        const _Permit('Archaeological Survey', _PermitStatus.notApplied),
+        const _Permit('Traffic police', _PermitStatus.notApplied),
       ],
       photoSwatch: [AppColors.deptPink, AppColors.deptOrange, AppColors.gold],
     ),
@@ -128,7 +128,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
       dailyCost: 220000,
       scenesScheduled: 3,
       permits: [
-        _Permit('Property agreement', _PermitStatus.approved),
+        const _Permit('Property agreement', _PermitStatus.approved),
       ],
       photoSwatch: [AppColors.gold, AppColors.deptPurple, AppColors.accent],
     ),
@@ -213,10 +213,10 @@ class _Chip extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
           decoration: BoxDecoration(
-            color: active ? AppColors.accent.withOpacity(0.15) : AppColors.bg2,
+            color: active ? AppColors.accent.withValues(alpha: 0.15) : AppColors.bg2,
             borderRadius: AppRadius.pill_,
             border: Border.all(
-                color: active ? AppColors.accent.withOpacity(0.4) : AppColors.b2),
+                color: active ? AppColors.accent.withValues(alpha: 0.4) : AppColors.b2),
           ),
           child: Text(label,
               style: AppTextStyles.label.copyWith(
@@ -256,7 +256,7 @@ class _LocationCard extends StatelessWidget {
                 topRight: Radius.circular(AppRadius.lg - 1),
               ),
               gradient: LinearGradient(
-                colors: loc.photoSwatch.map((c) => c.withOpacity(0.6)).toList(),
+                colors: loc.photoSwatch.map((c) => c.withValues(alpha: 0.6)).toList(),
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -265,7 +265,7 @@ class _LocationCard extends StatelessWidget {
               children: [
                 Center(
                   child: Icon(AppIcons.location,
-                      size: 40, color: Colors.white.withOpacity(0.3)),
+                      size: 40, color: Colors.white.withValues(alpha: 0.3)),
                 ),
                 Positioned(
                   left: 10,
@@ -280,7 +280,7 @@ class _LocationCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: AppColors.bg0.withOpacity(0.6),
+                      color: AppColors.bg0.withValues(alpha: 0.6),
                       borderRadius: AppRadius.pill_,
                     ),
                     child: Text(
@@ -308,7 +308,7 @@ class _LocationCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      const Icon(Icons.local_hospital_rounded,
+                      Icon(Icons.local_hospital_rounded,
                           color: AppColors.red, size: 12),
                       const SizedBox(width: 6),
                       Expanded(
@@ -329,7 +329,7 @@ class _LocationCard extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.movie_filter_rounded,
+                      Icon(Icons.movie_filter_rounded,
                           color: AppColors.accent, size: 12),
                       const SizedBox(width: 6),
                       Text('${loc.scenesScheduled} scenes scheduled',

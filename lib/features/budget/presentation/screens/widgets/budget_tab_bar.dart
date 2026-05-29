@@ -70,10 +70,10 @@ class _TabPill extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: active ? AppColors.accent.withOpacity(0.18) : Colors.transparent,
+            color: active ? AppColors.accent.withValues(alpha: 0.18) : Colors.transparent,
             borderRadius: AppRadius.md_,
             border: Border.all(
-              color: active ? AppColors.accent.withOpacity(0.3) : Colors.transparent,
+              color: active ? AppColors.accent.withValues(alpha: 0.3) : Colors.transparent,
             ),
           ),
           child: Row(

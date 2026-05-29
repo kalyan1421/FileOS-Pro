@@ -128,7 +128,7 @@ class _TopBar extends StatelessWidget {
     return Container(
       height: 64,
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.bg1,
         border: Border(bottom: BorderSide(color: AppColors.b1)),
       ),
@@ -138,7 +138,7 @@ class _TopBar extends StatelessWidget {
             width: 36, height: 36,
             decoration: BoxDecoration(
               borderRadius: AppRadius.md_,
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: [AppColors.accent, AppColors.accent2],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -164,7 +164,7 @@ class _TopBar extends StatelessWidget {
             color: AppColors.bg2,
             shape: RoundedRectangleBorder(
               borderRadius: AppRadius.md_,
-              side: const BorderSide(color: AppColors.b2),
+              side: BorderSide(color: AppColors.b2),
             ),
             itemBuilder: (_) => [
               for (final i in allInvestors)
@@ -184,12 +184,12 @@ class _TopBar extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.account_circle_rounded,
+                  Icon(Icons.account_circle_rounded,
                       color: AppColors.t2, size: 16),
                   const SizedBox(width: 6),
                   Text(investor.name, style: AppTextStyles.label),
                   const SizedBox(width: 6),
-                  const Icon(Icons.keyboard_arrow_down_rounded,
+                  Icon(Icons.keyboard_arrow_down_rounded,
                       color: AppColors.t3, size: 14),
                 ],
               ),
@@ -238,10 +238,10 @@ class _HeroCard extends StatelessWidget {
               Container(
                 width: 48, height: 48,
                 decoration: BoxDecoration(
-                  color: AppColors.accent.withOpacity(0.15),
+                  color: AppColors.accent.withValues(alpha: 0.15),
                   borderRadius: AppRadius.md_,
                 ),
-                child: const Icon(AppIcons.film,
+                child: Icon(AppIcons.film,
                     color: AppColors.accent, size: 24),
               ),
               const SizedBox(width: 14),
@@ -402,7 +402,7 @@ class _BreakdownCard extends StatelessWidget {
               total: snap.costs.distribution,
               yours: snap.costs.distribution * pct,
               color: AppColors.gold),
-          const Divider(color: AppColors.b1),
+          Divider(color: AppColors.b1),
           _Row(
               label: 'Total investment',
               total: snap.costs.total,
@@ -420,7 +420,7 @@ class _BreakdownCard extends StatelessWidget {
               total: snap.boxOfficeShare,
               yours: snap.boxOfficeShare * pct,
               color: AppColors.accent),
-          const Divider(color: AppColors.b1),
+          Divider(color: AppColors.b1),
           _Row(
               label: 'Total revenue',
               total: snap.totalRevenue,
@@ -505,7 +505,7 @@ class _RecentRevenue extends StatelessWidget {
                 children: [
                   Container(
                     width: 6, height: 6,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.green,
                       shape: BoxShape.circle,
                     ),
@@ -541,7 +541,7 @@ class _Footer extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(AppIcons.info, color: AppColors.t3, size: 14),
+          Icon(AppIcons.info, color: AppColors.t3, size: 14),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

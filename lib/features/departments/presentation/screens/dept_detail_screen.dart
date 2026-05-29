@@ -101,14 +101,14 @@ class _Header extends StatelessWidget {
       children: [
         IconButton(
           onPressed: () => context.go(RoutePaths.departments),
-          icon: const Icon(Icons.arrow_back_rounded,
+          icon: Icon(Icons.arrow_back_rounded,
               color: AppColors.t2, size: 20),
         ),
         const SizedBox(width: 4),
         Container(
           width: 44, height: 44,
           decoration: BoxDecoration(
-            color: head.color.withOpacity(0.15),
+            color: head.color.withValues(alpha: 0.15),
             borderRadius: AppRadius.md_,
           ),
           child: Icon(head.icon, color: head.color, size: 22),
@@ -209,12 +209,7 @@ class _Mini extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.bg3,
           borderRadius: AppRadius.md_,
-          border: Border(
-            top: BorderSide(color: color, width: 2),
-            left: const BorderSide(color: AppColors.b1),
-            right: const BorderSide(color: AppColors.b1),
-            bottom: const BorderSide(color: AppColors.b1),
-          ),
+          border: Border.all(color: color),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -233,7 +228,7 @@ class _Mini extends StatelessWidget {
 class _TodaysScenesCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final scenes = const [
+    const scenes = [
       ('35', 'Wedding ceremony — EXT temple', '8 pg'),
       ('36', 'Villain reveal — INT hall', '4 pg'),
       ('36A', 'Insert — sacred thread', '0.5 pg'),
@@ -306,7 +301,7 @@ class _CrewCard extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 9,
-                        backgroundColor: head.color.withOpacity(0.2),
+                        backgroundColor: head.color.withValues(alpha: 0.2),
                         child: Icon(Icons.person_rounded,
                             color: head.color, size: 11),
                       ),

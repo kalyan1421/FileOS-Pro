@@ -30,14 +30,10 @@ class FCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.bg2,
         borderRadius: AppRadius.lg_,
-        border: Border(
-          left: borderAccentColor != null
-              ? BorderSide(color: borderAccentColor!, width: 3)
-              : const BorderSide(color: AppColors.b1),
-          top: const BorderSide(color: AppColors.b1),
-          right: const BorderSide(color: AppColors.b1),
-          bottom: const BorderSide(color: AppColors.b1),
-        ),
+        // Uniform border (a borderRadius requires a uniform Border, otherwise
+        // Flutter asserts during paint in debug). For an accent, the whole
+        // border takes the accent colour — no side-stripe (Design System v2).
+        border: Border.all(color: borderAccentColor ?? AppColors.b1),
       ),
       child: onTap == null
           ? content

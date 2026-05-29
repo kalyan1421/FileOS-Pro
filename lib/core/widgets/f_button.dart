@@ -40,12 +40,12 @@ class FButton extends StatelessWidget {
       FButtonVariant.ghost => (
           Colors.transparent,
           AppColors.accent,
-          AppColors.accent.withOpacity(0.3)
+          AppColors.accent.withValues(alpha: 0.3)
         ),
       FButtonVariant.danger => (
           AppColors.redBg,
           AppColors.red,
-          AppColors.red.withOpacity(0.3)
+          AppColors.red.withValues(alpha: 0.3)
         ),
     };
 

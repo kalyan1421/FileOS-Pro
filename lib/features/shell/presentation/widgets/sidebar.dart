@@ -50,11 +50,11 @@ class Sidebar extends StatelessWidget {
     this.projectMeta,
   });
 
-  static const _sections = <SidebarSection>[
+  static final _sections = <SidebarSection>[
     SidebarSection(
       label: 'Command',
       items: [
-        SidebarItem(
+        const SidebarItem(
             path: RoutePaths.dashboard,
             icon: AppIcons.dashboard,
             label: 'Dashboard'),
@@ -64,7 +64,7 @@ class Sidebar extends StatelessWidget {
             label: 'Budget & Finance',
             badge: '!',
             badgeColor: AppColors.gold),
-        SidebarItem(
+        const SidebarItem(
             path: RoutePaths.schedule,
             icon: AppIcons.schedule,
             label: 'Schedule'),
@@ -74,13 +74,13 @@ class Sidebar extends StatelessWidget {
             label: 'Call Sheets & DPR',
             badge: '3',
             badgeColor: AppColors.red),
-        SidebarItem(
+        const SidebarItem(
             path: RoutePaths.departments,
             icon: AppIcons.departments,
             label: 'Departments'),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       label: 'Finance',
       items: [
         SidebarItem(
@@ -97,7 +97,7 @@ class Sidebar extends StatelessWidget {
             label: 'Distribution'),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       label: 'Production',
       items: [
         SidebarItem(
@@ -110,7 +110,7 @@ class Sidebar extends StatelessWidget {
             label: 'Documents'),
       ],
     ),
-    SidebarSection(
+    const SidebarSection(
       label: 'Admin',
       items: [
         SidebarItem(
@@ -126,7 +126,7 @@ class Sidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.bg1,
         border: Border(right: BorderSide(color: AppColors.b1)),
       ),
@@ -175,7 +175,7 @@ class _Header extends StatelessWidget {
       child: Container(
         height: 60,
         padding: const EdgeInsets.symmetric(horizontal: 14),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(bottom: BorderSide(color: AppColors.b1)),
         ),
         child: Row(
@@ -206,7 +206,7 @@ class _Header extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.keyboard_double_arrow_left_rounded,
+              Icon(Icons.keyboard_double_arrow_left_rounded,
                   size: 16, color: AppColors.t3),
             ],
           ],
@@ -236,7 +236,7 @@ class _ProjectPill extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(AppIcons.film, size: 14, color: AppColors.gold),
+              Icon(AppIcons.film, size: 14, color: AppColors.gold),
               const SizedBox(width: 6),
               Text(name.toUpperCase(),
                   style: AppTextStyles.label.copyWith(color: AppColors.gold)),
@@ -283,8 +283,8 @@ class _NavTile extends StatelessWidget {
     final accent =
         item.highlighted ? AppColors.red : AppColors.accent;
     final bgColor = active
-        ? accent.withOpacity(0.13)
-        : (item.highlighted ? accent.withOpacity(0.07) : Colors.transparent);
+        ? accent.withValues(alpha: 0.13)
+        : (item.highlighted ? accent.withValues(alpha: 0.07) : Colors.transparent);
     final borderColor = active || item.highlighted ? accent : Colors.transparent;
     final iconColor = active || item.highlighted
         ? accent
@@ -327,7 +327,7 @@ class _NavTile extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color:
-                      (item.badgeColor ?? AppColors.red).withOpacity(0.2),
+                      (item.badgeColor ?? AppColors.red).withValues(alpha: 0.2),
                   borderRadius: AppRadius.pill_,
                 ),
                 child: Text(item.badge!,

@@ -27,9 +27,9 @@ class BudgetPageScaffold extends StatelessWidget {
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SingleChildScrollView(
+                      const SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
-                        child: const BudgetTabBar(),
+                        child: BudgetTabBar(),
                       ),
                       if (trailing != null) ...[
                         const SizedBox(height: 10),

@@ -37,15 +37,16 @@ class FBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: c.withOpacity(0.12),
+        color: c.withValues(alpha: 0.12),
         borderRadius: AppRadius.pill_,
-        border: Border.all(color: c.withOpacity(0.25), width: 0.5),
+        border: Border.all(color: c.withValues(alpha: 0.25), width: 0.5),
       ),
       child: Text(
         label,
-        style: GoogleFonts.plusJakartaSans(
+        style: GoogleFonts.inter(
           fontSize: fontSize ?? 10,
-          fontWeight: FontWeight.w700,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.2,
           color: c,
         ),
       ),

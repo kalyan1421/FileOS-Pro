@@ -68,12 +68,12 @@ class _Pill extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
             color: active
-                ? AppColors.accent.withOpacity(0.18)
+                ? AppColors.accent.withValues(alpha: 0.18)
                 : Colors.transparent,
             borderRadius: AppRadius.md_,
             border: Border.all(
               color: active
-                  ? AppColors.accent.withOpacity(0.3)
+                  ? AppColors.accent.withValues(alpha: 0.3)
                   : Colors.transparent,
             ),
           ),
@@ -123,9 +123,9 @@ class RevenuePageScaffold extends StatelessWidget {
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SingleChildScrollView(
+                      const SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
-                        child: const RevenueTabBar(),
+                        child: RevenueTabBar(),
                       ),
                       if (trailing != null) ...[
                         const SizedBox(height: 10),

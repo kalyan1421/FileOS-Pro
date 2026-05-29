@@ -42,9 +42,9 @@ class BurnRateChart extends StatelessWidget {
             subtitle: 'Actual vs planned spend (₹ lakhs)',
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
-              children: const [
+              children: [
                 _LegendDot(color: AppColors.accent, label: 'Planned'),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 _LegendDot(color: AppColors.red, label: 'Actual'),
               ],
             ),
@@ -63,7 +63,7 @@ class BurnRateChart extends StatelessWidget {
                     show: true,
                     drawVerticalLine: false,
                     horizontalInterval: maxY / 4,
-                    getDrawingHorizontalLine: (_) => const FlLine(
+                    getDrawingHorizontalLine: (_) => FlLine(
                       color: AppColors.b1,
                       strokeWidth: 0.6,
                     ),
@@ -112,7 +112,7 @@ class BurnRateChart extends StatelessWidget {
                       getTooltipColor: (_) => AppColors.bg4,
                       tooltipRoundedRadius: AppRadius.sm,
                       tooltipBorder:
-                          const BorderSide(color: AppColors.b2),
+                          BorderSide(color: AppColors.b2),
                       getTooltipItems: (touched) => touched
                           .map((spot) => LineTooltipItem(
                                 'D${spot.x.toInt()}  ₹${spot.y.toStringAsFixed(1)}L',
@@ -127,7 +127,7 @@ class BurnRateChart extends StatelessWidget {
                       spots: planned,
                       isCurved: true,
                       barWidth: 2,
-                      color: AppColors.accent.withOpacity(0.7),
+                      color: AppColors.accent.withValues(alpha: 0.7),
                       dashArray: const [5, 4],
                       dotData: const FlDotData(show: false),
                       belowBarData: BarAreaData(show: false),
@@ -150,8 +150,8 @@ class BurnRateChart extends StatelessWidget {
                         show: true,
                         gradient: LinearGradient(
                           colors: [
-                            AppColors.red.withOpacity(0.2),
-                            AppColors.red.withOpacity(0),
+                            AppColors.red.withValues(alpha: 0.2),
+                            AppColors.red.withValues(alpha: 0),
                           ],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,

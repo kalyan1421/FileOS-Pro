@@ -215,8 +215,8 @@ class _TalentScreenState extends State<TalentScreen> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
               child: switch (_tab) {
-                _Tab.cast => _PeopleList(people: _cast),
-                _Tab.crew => _PeopleList(people: _crew),
+                _Tab.cast => const _PeopleList(people: _cast),
+                _Tab.crew => const _PeopleList(people: _crew),
                 _Tab.attendance =>
                   const _AttendanceList(rows: _attendance),
               },
@@ -252,12 +252,12 @@ class _Pill extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             color: active
-                ? AppColors.accent.withOpacity(0.18)
+                ? AppColors.accent.withValues(alpha: 0.18)
                 : AppColors.bg2,
             borderRadius: AppRadius.md_,
             border: Border.all(
                 color: active
-                    ? AppColors.accent.withOpacity(0.3)
+                    ? AppColors.accent.withValues(alpha: 0.3)
                     : AppColors.b1),
           ),
           child: Row(
@@ -304,7 +304,7 @@ class _PeopleList extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 18,
-                backgroundColor: _typeColor(p.type).withOpacity(0.2),
+                backgroundColor: _typeColor(p.type).withValues(alpha: 0.2),
                 child: Text(
                   p.name.split(' ').map((s) => s[0]).take(2).join(),
                   style: AppTextStyles.label
@@ -412,7 +412,7 @@ class _AttendanceList extends StatelessWidget {
                       width: 30, height: 30,
                       decoration: BoxDecoration(
                         color: (r.present ? AppColors.green : AppColors.red)
-                            .withOpacity(0.15),
+                            .withValues(alpha: 0.15),
                         borderRadius: AppRadius.sm_,
                       ),
                       alignment: Alignment.center,
@@ -492,12 +492,7 @@ class _Stat extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.bg2,
           borderRadius: AppRadius.lg_,
-          border: Border(
-            top: BorderSide(color: color, width: 3),
-            left: const BorderSide(color: AppColors.b1),
-            right: const BorderSide(color: AppColors.b1),
-            bottom: const BorderSide(color: AppColors.b1),
-          ),
+          border: Border.all(color: color),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

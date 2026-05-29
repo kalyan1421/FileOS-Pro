@@ -25,7 +25,7 @@ class FErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(AppIcons.error, size: 36, color: AppColors.red),
+            Icon(AppIcons.error, size: 36, color: AppColors.red),
             const SizedBox(height: 12),
             Text(title, style: AppTextStyles.h3),
             if (message != null) ...[

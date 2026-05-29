@@ -72,7 +72,7 @@ class _HeroToday extends StatelessWidget {
               Expanded(
                 child: Container(
                   height: 1,
-                  color: AppColors.gold.withOpacity(0.3),
+                  color: AppColors.gold.withValues(alpha: 0.3),
                 ),
               ),
               const SizedBox(width: 8),
@@ -151,10 +151,10 @@ class _HeroToday extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(
                       horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
-                    color: AppColors.accent.withOpacity(0.12),
+                    color: AppColors.accent.withValues(alpha: 0.12),
                     borderRadius: AppRadius.sm_,
                     border: Border.all(
-                        color: AppColors.accent.withOpacity(0.35)),
+                        color: AppColors.accent.withValues(alpha: 0.35)),
                   ),
                   child: Text('Sc $s',
                       style: AppTextStyles.label
@@ -172,7 +172,7 @@ class _HeroToday extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.wb_sunny_rounded,
+                      Icon(Icons.wb_sunny_rounded,
                           color: AppColors.amber, size: 12),
                       const SizedBox(width: 6),
                       Text(today.weather!,
@@ -204,12 +204,7 @@ class _CallChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.bg2,
           borderRadius: AppRadius.md_,
-          border: Border(
-            top: BorderSide(color: color, width: 2),
-            left: const BorderSide(color: AppColors.b1),
-            right: const BorderSide(color: AppColors.b1),
-            bottom: const BorderSide(color: AppColors.b1),
-          ),
+          border: Border.all(color: color),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,19 +236,19 @@ class _RuleDivider extends StatelessWidget {
           Container(
             width: 8, height: 8,
             decoration: BoxDecoration(
-              color: AppColors.gold.withOpacity(0.5),
+              color: AppColors.gold.withValues(alpha: 0.5),
               shape: BoxShape.circle,
             ),
           ),
           const SizedBox(width: 8),
           Expanded(
               child: Container(
-                  height: 1, color: AppColors.b1.withOpacity(0.6))),
+                  height: 1, color: AppColors.b1.withValues(alpha: 0.6))),
           const SizedBox(width: 8),
           Container(
             width: 8, height: 8,
             decoration: BoxDecoration(
-              color: AppColors.gold.withOpacity(0.5),
+              color: AppColors.gold.withValues(alpha: 0.5),
               shape: BoxShape.circle,
             ),
           ),
@@ -313,12 +308,7 @@ class _MetricTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.bg2,
         borderRadius: AppRadius.md_,
-        border: Border(
-          left: BorderSide(color: metric.accentColor, width: 3),
-          top: const BorderSide(color: AppColors.b1),
-          right: const BorderSide(color: AppColors.b1),
-          bottom: const BorderSide(color: AppColors.b1),
-        ),
+        border: Border.all(color: metric.accentColor),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -397,7 +387,7 @@ class _ApprovalsSection extends ConsumerWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(AppIcons.success,
+                  Icon(AppIcons.success,
                       color: AppColors.green, size: 18),
                   const SizedBox(width: 10),
                   Expanded(
@@ -575,7 +565,7 @@ class _AlertsSection extends StatelessWidget {
               Container(
                 margin: const EdgeInsets.symmetric(vertical: 10),
                 height: 1,
-                color: AppColors.b1.withOpacity(0.5),
+                color: AppColors.b1.withValues(alpha: 0.5),
               ),
           ],
         ],
@@ -612,7 +602,7 @@ class _AlertRow extends StatelessWidget {
             Container(
               width: 32, height: 32,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.15),
+                color: color.withValues(alpha: 0.15),
                 borderRadius: AppRadius.sm_,
               ),
               child: Icon(icon, color: color, size: 16),
@@ -646,7 +636,7 @@ class _AlertRow extends StatelessWidget {
                             style: AppTextStyles.label
                                 .copyWith(color: AppColors.gold)),
                         const SizedBox(width: 4),
-                        const Icon(Icons.arrow_forward_rounded,
+                        Icon(Icons.arrow_forward_rounded,
                             size: 12, color: AppColors.gold),
                       ],
                     ),
@@ -723,12 +713,7 @@ class _DeptStripCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.bg2,
         borderRadius: AppRadius.md_,
-        border: Border(
-          top: BorderSide(color: d.color, width: 2),
-          left: const BorderSide(color: AppColors.b1),
-          right: const BorderSide(color: AppColors.b1),
-          bottom: const BorderSide(color: AppColors.b1),
-        ),
+        border: Border.all(color: d.color),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -784,7 +769,7 @@ class _Footer extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 1, height: 24, color: AppColors.gold.withOpacity(0.4)),
+            width: 1, height: 24, color: AppColors.gold.withValues(alpha: 0.4)),
           const SizedBox(width: 10),
           Expanded(
             child: Text('FilmOS · AMARA · Editorial cut',

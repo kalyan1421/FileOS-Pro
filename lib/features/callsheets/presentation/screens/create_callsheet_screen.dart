@@ -216,7 +216,7 @@ class _HeaderCard extends StatelessWidget {
               if (sheet.weather != null)
                 Row(
                   children: [
-                    const Icon(Icons.wb_sunny_rounded,
+                    Icon(Icons.wb_sunny_rounded,
                         color: AppColors.amber, size: 14),
                     const SizedBox(width: 6),
                     Text(sheet.weather!,
@@ -264,7 +264,7 @@ class _TimeChip extends StatelessWidget {
                       style:
                           AppTextStyles.metricSm.copyWith(fontSize: 14)),
                   const SizedBox(width: 4),
-                  const Icon(Icons.edit_rounded,
+                  Icon(Icons.edit_rounded,
                       color: AppColors.t3, size: 12),
                 ],
               ),
@@ -372,7 +372,7 @@ class _CastEditor extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FSectionHeader(
+          const FSectionHeader(
               title: 'Cast call times',
               subtitle: 'Per actor — makeup + costume offset → on-set'),
           for (var i = 0; i < castCalls.length; i++) ...[
@@ -382,7 +382,7 @@ class _CastEditor extends StatelessWidget {
               onPickTime: onPickTime,
             ),
             if (i < castCalls.length - 1)
-              const Divider(color: AppColors.b1, height: 16),
+              Divider(color: AppColors.b1, height: 16),
           ],
         ],
       ),
@@ -507,7 +507,7 @@ class _DeptEditor extends StatelessWidget {
               onPickTime: onPickTime,
             ),
             if (i < deptNotes.length - 1)
-              const Divider(color: AppColors.b1, height: 16),
+              Divider(color: AppColors.b1, height: 16),
           ],
         ],
       ),
@@ -576,7 +576,7 @@ class _DeptRowState extends State<_DeptRow> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(AppIcons.clock,
+                        Icon(AppIcons.clock,
                             color: AppColors.t3, size: 12),
                         const SizedBox(width: 5),
                         Text('Call ${fmtTime(widget.dept.callTime)}',
@@ -618,16 +618,16 @@ class _DeptRowState extends State<_DeptRow> {
                   horizontal: 12, vertical: 10),
               border: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
-                borderSide: const BorderSide(color: AppColors.b1),
+                borderSide: BorderSide(color: AppColors.b1),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
-                borderSide: const BorderSide(color: AppColors.b2),
+                borderSide: BorderSide(color: AppColors.b2),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
                 borderSide:
-                    const BorderSide(color: AppColors.accent, width: 1.5),
+                    BorderSide(color: AppColors.accent, width: 1.5),
               ),
             ),
           ),
@@ -666,7 +666,7 @@ class _TransportCard extends StatelessWidget {
                         color: AppColors.bg3,
                         borderRadius: AppRadius.sm_,
                       ),
-                      child: const Icon(Icons.directions_car_rounded,
+                      child: Icon(Icons.directions_car_rounded,
                           color: AppColors.t2, size: 16),
                     ),
                     const SizedBox(width: 12),
@@ -691,7 +691,7 @@ class _TransportCard extends StatelessWidget {
                 ),
               ),
               if (i < transport.length - 1)
-                const Divider(color: AppColors.b1, height: 1),
+                Divider(color: AppColors.b1, height: 1),
             ],
         ],
       ),

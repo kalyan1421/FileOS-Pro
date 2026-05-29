@@ -142,7 +142,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         cast: ['Arjun', 'Priya']),
   ];
 
-  static const _phases = <_Phase>[
+  static final _phases = <_Phase>[
     _Phase(
         label: 'Pre-production',
         icon: Icons.fact_check_rounded,
@@ -248,7 +248,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                   AppSpacing.xxl, 0, AppSpacing.xxl, AppSpacing.xxl),
               child: switch (_tab) {
                 _Tab.sceneLog => const _SceneLog(scenes: _scenes),
-                _Tab.gantt => const _Gantt(phases: _phases),
+                _Tab.gantt => _Gantt(phases: _phases),
                 _Tab.stripBoard => const _StripBoardComingSoon(),
               },
             ),
@@ -283,11 +283,11 @@ class _PillTab extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: active ? AppColors.accent.withOpacity(0.18) : AppColors.bg2,
+            color: active ? AppColors.accent.withValues(alpha: 0.18) : AppColors.bg2,
             borderRadius: AppRadius.md_,
             border: Border.all(
                 color: active
-                    ? AppColors.accent.withOpacity(0.3)
+                    ? AppColors.accent.withValues(alpha: 0.3)
                     : AppColors.b1),
           ),
           child: Row(
@@ -346,8 +346,8 @@ class _SceneLog extends StatelessWidget {
               color: AppColors.bg3,
               padding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-              child: Row(
-                children: const [
+              child: const Row(
+                children: [
                   Expanded(flex: 1, child: _Cell('Scene')),
                   Expanded(flex: 4, child: _Cell('Title')),
                   Expanded(flex: 2, child: _Cell('Int/Ext · Day/Night')),
@@ -362,7 +362,7 @@ class _SceneLog extends StatelessWidget {
               Container(
                 color: i.isEven
                     ? Colors.transparent
-                    : AppColors.bg3.withOpacity(0.25),
+                    : AppColors.bg3.withValues(alpha: 0.25),
                 padding: const EdgeInsets.symmetric(
                     horizontal: 16, vertical: 12),
                 child: Row(
@@ -412,7 +412,7 @@ class _SceneLog extends StatelessWidget {
                       flex: 3,
                       child: Row(
                         children: [
-                          const Icon(AppIcons.locations,
+                          Icon(AppIcons.locations,
                               color: AppColors.t3, size: 13),
                           const SizedBox(width: 4),
                           Expanded(
@@ -511,7 +511,7 @@ class _Gantt extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _GanttAxis(
+                const _GanttAxis(
                     labelW: labelW,
                     totalDays: totalDays,
                     dayWidth: dayWidth),
@@ -596,7 +596,7 @@ class _GanttRow extends StatelessWidget {
               Container(
                 width: 26, height: 26,
                 decoration: BoxDecoration(
-                  color: phase.color.withOpacity(0.15),
+                  color: phase.color.withValues(alpha: 0.15),
                   borderRadius: AppRadius.sm_,
                 ),
                 child: Icon(phase.icon, color: phase.color, size: 13),
@@ -610,14 +610,14 @@ class _GanttRow extends StatelessWidget {
             ],
           ),
         ),
-        Container(width: offset, height: 18),
+        SizedBox(width: offset, height: 18),
         Container(
           width: width,
           height: 18,
           decoration: BoxDecoration(
-            color: phase.color.withOpacity(0.2),
+            color: phase.color.withValues(alpha: 0.2),
             borderRadius: AppRadius.sm_,
-            border: Border.all(color: phase.color.withOpacity(0.4)),
+            border: Border.all(color: phase.color.withValues(alpha: 0.4)),
           ),
           child: Align(
             alignment: Alignment.centerLeft,
@@ -685,10 +685,10 @@ class _StripBoardComingSoon extends StatelessWidget {
                   border: Border.all(color: AppColors.b1),
                 ),
                 child: Row(
-                  children: const [
+                  children: [
                     Icon(Icons.movie_filter_rounded,
                         color: AppColors.deptOrange, size: 14),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     Text('Tip: use the scene log for now to plan day-by-day.',
                         style: TextStyle(color: AppColors.t2, fontSize: 12)),
                   ],

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../auth/presentation/providers/auth_notifier.dart';
@@ -17,7 +16,7 @@ class MobileHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authNotifierProvider);
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.bg0,
         border: Border(bottom: BorderSide(color: AppColors.b1, width: 0.5)),
       ),
@@ -36,7 +35,7 @@ class MobileHeader extends ConsumerWidget {
                     Container(
                       width: 14,
                       height: 1,
-                      color: AppColors.gold.withOpacity(0.5),
+                      color: AppColors.gold.withValues(alpha: 0.5),
                     ),
                     const SizedBox(width: 6),
                     Text('Day 12 / 45',
@@ -63,7 +62,7 @@ class MobileHeader extends ConsumerWidget {
             color: AppColors.bg2,
             shape: RoundedRectangleBorder(
               borderRadius: AppRadius.md_,
-              side: const BorderSide(color: AppColors.b2),
+              side: BorderSide(color: AppColors.b2),
             ),
             itemBuilder: (_) => [
               PopupMenuItem(
@@ -105,9 +104,9 @@ class MobileHeader extends ConsumerWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                ((auth.displayName ?? '?').isEmpty
-                        ? '?'
-                        : auth.displayName![0])
+                (auth.displayName?.isNotEmpty == true
+                        ? auth.displayName![0]
+                        : '?')
                     .toUpperCase(),
                 style: AppTextStyles.label.copyWith(color: AppColors.gold),
               ),
@@ -159,7 +158,7 @@ class _CircleButton extends StatelessWidget {
                   child: Container(
                     width: 8,
                     height: 8,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.red,
                       shape: BoxShape.circle,
                     ),

@@ -69,10 +69,10 @@ class _Pill extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
             color:
-                active ? AppColors.accent.withOpacity(0.18) : Colors.transparent,
+                active ? AppColors.accent.withValues(alpha: 0.18) : Colors.transparent,
             borderRadius: AppRadius.md_,
             border: Border.all(
-              color: active ? AppColors.accent.withOpacity(0.3) : Colors.transparent,
+              color: active ? AppColors.accent.withValues(alpha: 0.3) : Colors.transparent,
             ),
           ),
           child: Row(
@@ -120,9 +120,9 @@ class CallSheetPageScaffold extends StatelessWidget {
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SingleChildScrollView(
+                      const SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
-                        child: const CallSheetTabBar(),
+                        child: CallSheetTabBar(),
                       ),
                       if (trailing != null) ...[
                         const SizedBox(height: 10),

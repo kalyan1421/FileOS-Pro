@@ -99,7 +99,7 @@ class _DeptTile extends StatelessWidget {
               Container(
                 width: 36, height: 36,
                 decoration: BoxDecoration(
-                  color: head.color.withOpacity(0.15),
+                  color: head.color.withValues(alpha: 0.15),
                   borderRadius: AppRadius.md_,
                 ),
                 child: Icon(head.icon, color: head.color, size: 18),

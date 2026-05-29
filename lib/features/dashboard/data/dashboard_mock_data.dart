@@ -86,42 +86,42 @@ class DashboardMockData {
     ];
 
     final metrics = <DashboardMetric>[
-      const DashboardMetric(
+      DashboardMetric(
         label: 'Shoot Day',
         value: '12 / 45',
         sub: '26.6% complete',
         trend: '+0 today',
         accentColor: AppColors.accent,
       ),
-      const DashboardMetric(
+      DashboardMetric(
         label: 'Budget Spent',
         value: '₹2.4Cr',
         sub: '28.2% of ₹8.5Cr',
         trend: '+₹14L this week',
         accentColor: AppColors.gold,
       ),
-      const DashboardMetric(
+      DashboardMetric(
         label: 'Scenes Done',
         value: '34 / 120',
         sub: '28.3%',
         trend: '+3 yesterday',
         accentColor: AppColors.teal,
       ),
-      const DashboardMetric(
+      DashboardMetric(
         label: 'Break-even',
         value: '₹9.4Cr',
         sub: '78% recovered',
         trend: '+₹4.2Cr pre-sales',
         accentColor: AppColors.green,
       ),
-      const DashboardMetric(
+      DashboardMetric(
         label: 'Active Crew',
         value: '94',
         sub: 'All departments',
         trend: '+6 today',
         accentColor: AppColors.deptPurple,
       ),
-      const DashboardMetric(
+      DashboardMetric(
         label: 'Alerts',
         value: '3',
         sub: '1 critical · 2 monitor',
@@ -169,14 +169,14 @@ class DashboardMockData {
       ),
     ];
 
-    final today = TodayShoot(
+    const today = TodayShoot(
       dayNumber: 12,
       totalDays: 45,
       locationName: 'Annapurna Studios — Floor 3',
       locationAddress: 'Banjara Hills, Hyderabad',
       generalCall: '05:30 AM',
       firstShot: '07:00 AM',
-      sceneNumbers: const ['35', '36', '36A'],
+      sceneNumbers: ['35', '36', '36A'],
       weather: 'Partly cloudy · 28°C',
       status: 'in_progress',
       crewExpected: 94,

@@ -62,17 +62,17 @@ class FTextField extends StatelessWidget {
             fillColor: AppColors.bg3,
             border: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
-                borderSide: const BorderSide(color: AppColors.b1)),
+                borderSide: BorderSide(color: AppColors.b1)),
             enabledBorder: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
-                borderSide: const BorderSide(color: AppColors.b2)),
+                borderSide: BorderSide(color: AppColors.b2)),
             focusedBorder: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
                 borderSide:
-                    const BorderSide(color: AppColors.accent, width: 1.5)),
+                    BorderSide(color: AppColors.accent, width: 1.5)),
             errorBorder: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
-                borderSide: const BorderSide(color: AppColors.red)),
+                borderSide: BorderSide(color: AppColors.red)),
           ),
         ),
       ],

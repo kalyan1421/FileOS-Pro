@@ -48,7 +48,7 @@ class RevenueMockData {
           notes: 'Outright sale + 15% quarterly royalty split',
           status: DealStatus.completed,
         ),
-        RevenueDeal(
+        const RevenueDeal(
           id: 'deal-dub-1',
           type: DealType.dubbing,
           partyName: 'Sony Pictures',
@@ -96,7 +96,7 @@ class RevenueMockData {
           notes: 'Wedding sequence brand placement',
           status: DealStatus.completed,
         ),
-        RevenueDeal(
+        const RevenueDeal(
           id: 'deal-os-1',
           type: DealType.overseas,
           partyName: 'FunAsia (USA)',
@@ -110,7 +110,7 @@ class RevenueMockData {
       ];
 
   static List<TerritoryDistribution> _territories() => [
-        TerritoryDistribution(
+        const TerritoryDistribution(
           territory: Territory.apTs,
           distributorName: 'Sri Venkateswara Creations',
           contactName: 'Naga Vamsi',
@@ -118,9 +118,9 @@ class RevenueMockData {
           mgAmount: 32000000,
           advancePaid: 16000000,
           exhibitorSharePct: 55,
-          weeks: const [],
+          weeks: [],
         ),
-        TerritoryDistribution(
+        const TerritoryDistribution(
           territory: Territory.karnataka,
           distributorName: 'KRG Studios',
           contactName: 'Karthik Gowda',
@@ -129,7 +129,7 @@ class RevenueMockData {
           advancePaid: 4250000,
           exhibitorSharePct: 52,
         ),
-        TerritoryDistribution(
+        const TerritoryDistribution(
           territory: Territory.tamilNadu,
           distributorName: 'Red Giant Movies',
           contactName: 'Udhayanidhi',
@@ -137,35 +137,35 @@ class RevenueMockData {
           advancePaid: 3250000,
           exhibitorSharePct: 50,
         ),
-        TerritoryDistribution(
+        const TerritoryDistribution(
           territory: Territory.kerala,
           distributorName: 'Phars Film',
           mgAmount: 3200000,
           advancePaid: 1600000,
           exhibitorSharePct: 48,
         ),
-        TerritoryDistribution(
+        const TerritoryDistribution(
           territory: Territory.maharashtra,
           distributorName: 'AA Films',
           mgAmount: 4500000,
           advancePaid: 2250000,
           exhibitorSharePct: 52,
         ),
-        TerritoryDistribution(
+        const TerritoryDistribution(
           territory: Territory.usa,
           distributorName: 'CineGalaxy',
           mgAmount: 5500000,
           advancePaid: 1650000,
           exhibitorSharePct: 60,
         ),
-        TerritoryDistribution(
+        const TerritoryDistribution(
           territory: Territory.uk,
           distributorName: 'Cinestaan',
           mgAmount: 1800000,
           advancePaid: 540000,
           exhibitorSharePct: 60,
         ),
-        TerritoryDistribution(
+        const TerritoryDistribution(
           territory: Territory.gulf,
           distributorName: 'Phars Films Gulf',
           mgAmount: 2200000,

@@ -122,11 +122,11 @@ class _TodayCard extends StatelessWidget {
               Container(
                 width: 44, height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.green.withOpacity(0.15),
+                  color: AppColors.green.withValues(alpha: 0.15),
                   borderRadius: AppRadius.md_,
                 ),
                 child:
-                    const Icon(AppIcons.callsheets, color: AppColors.green),
+                    Icon(AppIcons.callsheets, color: AppColors.green),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -216,7 +216,7 @@ class _TodayCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(AppIcons.success, color: AppColors.green, size: 16),
+                Icon(AppIcons.success, color: AppColors.green, size: 16),
                 const SizedBox(width: 8),
                 Text(
                     '$confirmed / $expected confirmed receipts',
@@ -230,7 +230,7 @@ class _TodayCard extends StatelessWidget {
                       minHeight: 4,
                       backgroundColor: AppColors.bg4,
                       valueColor:
-                          const AlwaysStoppedAnimation(AppColors.green),
+                          AlwaysStoppedAnimation(AppColors.green),
                     ),
                   ),
                 ),
@@ -279,10 +279,10 @@ class _DraftCard extends ConsumerWidget {
           Container(
             width: 40, height: 40,
             decoration: BoxDecoration(
-              color: AppColors.amber.withOpacity(0.15),
+              color: AppColors.amber.withValues(alpha: 0.15),
               borderRadius: AppRadius.md_,
             ),
-            child: const Icon(Icons.edit_rounded,
+            child: Icon(Icons.edit_rounded,
                 color: AppColors.amber, size: 18),
           ),
           const SizedBox(width: 14),
@@ -357,7 +357,7 @@ class _HistoryCard extends StatelessWidget {
                   ? BadgeVariant.success
                   : BadgeVariant.neutral),
           const SizedBox(width: 8),
-          const Icon(Icons.chevron_right_rounded,
+          Icon(Icons.chevron_right_rounded,
               color: AppColors.t3, size: 18),
         ],
       ),
@@ -380,12 +380,7 @@ class _Stat extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.bg3,
         borderRadius: AppRadius.md_,
-        border: Border(
-          top: BorderSide(color: color, width: 2),
-          left: const BorderSide(color: AppColors.b1),
-          right: const BorderSide(color: AppColors.b1),
-          bottom: const BorderSide(color: AppColors.b1),
-        ),
+        border: Border.all(color: color),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

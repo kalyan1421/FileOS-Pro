@@ -167,10 +167,10 @@ class _Chip extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: active ? color.withOpacity(0.15) : AppColors.bg2,
+            color: active ? color.withValues(alpha: 0.15) : AppColors.bg2,
             borderRadius: AppRadius.pill_,
             border: Border.all(
-              color: active ? color.withOpacity(0.4) : AppColors.b2,
+              color: active ? color.withValues(alpha: 0.4) : AppColors.b2,
             ),
           ),
           child: Row(
@@ -184,7 +184,7 @@ class _Chip extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(
-                  color: active ? color.withOpacity(0.2) : AppColors.bg4,
+                  color: active ? color.withValues(alpha: 0.2) : AppColors.bg4,
                   borderRadius: AppRadius.pill_,
                 ),
                 child: Text('$count',
@@ -248,7 +248,7 @@ class _DealCard extends ConsumerWidget {
               Container(
                 width: 38, height: 38,
                 decoration: BoxDecoration(
-                  color: _typeColor().withOpacity(0.15),
+                  color: _typeColor().withValues(alpha: 0.15),
                   borderRadius: AppRadius.md_,
                 ),
                 child: Icon(_iconFor(deal.type),
@@ -445,7 +445,7 @@ class _AddDealSheetState extends ConsumerState<_AddDealSheet> {
                         selected: _type == t,
                         onSelected: (_) => setState(() => _type = t),
                         backgroundColor: AppColors.bg3,
-                        selectedColor: AppColors.accent.withOpacity(0.2),
+                        selectedColor: AppColors.accent.withValues(alpha: 0.2),
                         labelStyle: AppTextStyles.labelXs.copyWith(
                           fontSize: 10,
                           letterSpacing: 0.4,
@@ -457,7 +457,7 @@ class _AddDealSheetState extends ConsumerState<_AddDealSheet> {
                           borderRadius: AppRadius.pill_,
                           side: BorderSide(
                             color: _type == t
-                                ? AppColors.accent.withOpacity(0.4)
+                                ? AppColors.accent.withValues(alpha: 0.4)
                                 : AppColors.b2,
                           ),
                         ),

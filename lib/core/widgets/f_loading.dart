@@ -18,7 +18,7 @@ class FLoading extends StatelessWidget {
           SizedBox(
             width: size,
             height: size,
-            child: const CircularProgressIndicator(
+            child: CircularProgressIndicator(
                 strokeWidth: 2, color: AppColors.accent),
           ),
           if (message != null) ...[

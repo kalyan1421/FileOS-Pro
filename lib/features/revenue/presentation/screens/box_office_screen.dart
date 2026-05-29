@@ -140,12 +140,7 @@ class _BigStat extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.bg2,
         borderRadius: AppRadius.lg_,
-        border: Border(
-          top: BorderSide(color: color, width: 3),
-          left: const BorderSide(color: AppColors.b1),
-          right: const BorderSide(color: AppColors.b1),
-          bottom: const BorderSide(color: AppColors.b1),
-        ),
+        border: Border.all(color: color),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -11,24 +11,25 @@ import '../theme/app_colors.dart';
 /// Pure geometry, so it stays crisp from a 16px app glyph to a login hero.
 class FilmOsMark extends StatelessWidget {
   final double size;
-  final Color color;
+  final Color? color;
   final Color? dotColor;
 
   const FilmOsMark({
     super.key,
     this.size = 32,
-    this.color = AppColors.accent,
+    this.color,
     this.dotColor,
   });
 
   @override
   Widget build(BuildContext context) {
+    final c = color ?? AppColors.accent;
     return SizedBox.square(
       dimension: size,
       child: CustomPaint(
         painter: _FrameMarkPainter(
-          color: color,
-          dotColor: dotColor ?? color,
+          color: c,
+          dotColor: dotColor ?? c,
         ),
       ),
     );

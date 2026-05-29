@@ -145,7 +145,7 @@ class _PaperPreview extends StatelessWidget {
         borderRadius: AppRadius.lg_,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             blurRadius: 32,
             offset: const Offset(0, 8),
           ),
@@ -193,7 +193,7 @@ class _PaperHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(bottom: 10),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
             bottom: BorderSide(color: AppColors.accent, width: 2)),
       ),
@@ -202,8 +202,8 @@ class _PaperHeader extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text('AMARA',
+              children: [
+                const Text('AMARA',
                     style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
@@ -330,7 +330,7 @@ class _PaperSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title.toUpperCase(),
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
                   color: AppColors.accentOnLight,
@@ -366,7 +366,7 @@ class _PaperScenes extends StatelessWidget {
                 SizedBox(
                   width: 80,
                   child: Text('${s.intExt} · ${s.dayNight}',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 11, color: AppColors.accentOnLight)),
                 ),
                 Expanded(child: Text(s.synopsis)),
@@ -497,7 +497,7 @@ class _PaperTransport extends StatelessWidget {
                   width: 110,
                   child: Text('Pickup ${fmtTime(t.pickupTime)}',
                       style:
-                          const TextStyle(color: AppColors.accentOnLight)),
+                          TextStyle(color: AppColors.accentOnLight)),
                 ),
                 Expanded(
                   child: Text(t.pickupLocation,
@@ -671,7 +671,7 @@ class _ReceiptTracker extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(
                   children: [
-                    const Icon(AppIcons.success,
+                    Icon(AppIcons.success,
                         color: AppColors.green, size: 14),
                     const SizedBox(width: 8),
                     Expanded(
@@ -693,7 +693,7 @@ class _ReceiptTracker extends StatelessWidget {
           ],
           if (unconfirmed.isNotEmpty) ...[
             const SizedBox(height: 6),
-            const Divider(color: AppColors.b1, height: 1),
+            Divider(color: AppColors.b1, height: 1),
             const SizedBox(height: 6),
             Text('AWAITING',
                 style: AppTextStyles.labelXs
@@ -704,7 +704,7 @@ class _ReceiptTracker extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
-                    const Icon(Icons.schedule_rounded,
+                    Icon(Icons.schedule_rounded,
                         color: AppColors.amber, size: 14),
                     const SizedBox(width: 8),
                     Expanded(

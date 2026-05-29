@@ -91,10 +91,10 @@ class MobileNavBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.bg1,
-        border: const Border(top: BorderSide(color: AppColors.b1, width: 0.5)),
+        border: Border(top: BorderSide(color: AppColors.b1, width: 0.5)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             blurRadius: 18,
             offset: const Offset(0, -2),
           ),
@@ -146,8 +146,8 @@ class _NavItem extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        splashColor: AppColors.gold.withOpacity(0.06),
-        highlightColor: AppColors.gold.withOpacity(0.03),
+        splashColor: AppColors.gold.withValues(alpha: 0.06),
+        highlightColor: AppColors.gold.withValues(alpha: 0.03),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           curve: Curves.easeOut,

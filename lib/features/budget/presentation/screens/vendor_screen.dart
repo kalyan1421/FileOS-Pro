@@ -149,7 +149,7 @@ class _SearchAndFilters extends StatelessWidget {
               hintText: 'Search vendors, GSTIN, contact…',
               hintStyle:
                   AppTextStyles.bodySm.copyWith(color: AppColors.t3),
-              prefixIcon: const Icon(AppIcons.search,
+              prefixIcon: Icon(AppIcons.search,
                   color: AppColors.t3, size: 16),
               prefixIconConstraints:
                   const BoxConstraints(minWidth: 36, minHeight: 16),
@@ -160,7 +160,7 @@ class _SearchAndFilters extends StatelessWidget {
               isDense: true,
               border: OutlineInputBorder(
                 borderRadius: AppRadius.md_,
-                borderSide: const BorderSide(color: AppColors.b2),
+                borderSide: BorderSide(color: AppColors.b2),
               ),
             ),
           ),
@@ -222,10 +222,10 @@ class _Chip extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: active ? color.withOpacity(0.15) : AppColors.bg2,
+            color: active ? color.withValues(alpha: 0.15) : AppColors.bg2,
             borderRadius: AppRadius.pill_,
             border: Border.all(
-                color: active ? color.withOpacity(0.4) : AppColors.b2),
+                color: active ? color.withValues(alpha: 0.4) : AppColors.b2),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -238,7 +238,7 @@ class _Chip extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                 decoration: BoxDecoration(
-                  color: active ? color.withOpacity(0.2) : AppColors.bg4,
+                  color: active ? color.withValues(alpha: 0.2) : AppColors.bg4,
                   borderRadius: AppRadius.pill_,
                 ),
                 child: Text('$count',
@@ -304,7 +304,7 @@ class _VendorCard extends ConsumerWidget {
           Container(
             width: 38, height: 38,
             decoration: BoxDecoration(
-              color: _categoryColor.withOpacity(0.15),
+              color: _categoryColor.withValues(alpha: 0.15),
               borderRadius: AppRadius.md_,
             ),
             child: Icon(Icons.store_rounded,
@@ -348,12 +348,12 @@ class _VendorCard extends ConsumerWidget {
           const SizedBox(width: 8),
           IconButton(
             tooltip: 'Edit',
-            icon: const Icon(AppIcons.edit, color: AppColors.t2, size: 16),
+            icon: Icon(AppIcons.edit, color: AppColors.t2, size: 16),
             onPressed: onEdit,
           ),
           IconButton(
             tooltip: 'Delete',
-            icon: const Icon(AppIcons.delete, color: AppColors.red, size: 16),
+            icon: Icon(AppIcons.delete, color: AppColors.red, size: 16),
             onPressed: () => _delete(context, ref),
           ),
         ],
@@ -481,7 +481,7 @@ class _VendorSheetState extends ConsumerState<_VendorSheet> {
                         selected: _category == c,
                         onSelected: (_) => setState(() => _category = c),
                         backgroundColor: AppColors.bg3,
-                        selectedColor: AppColors.accent.withOpacity(0.2),
+                        selectedColor: AppColors.accent.withValues(alpha: 0.2),
                         labelStyle: AppTextStyles.labelXs.copyWith(
                           fontSize: 10,
                           letterSpacing: 0.4,
@@ -493,7 +493,7 @@ class _VendorSheetState extends ConsumerState<_VendorSheet> {
                           borderRadius: AppRadius.pill_,
                           side: BorderSide(
                             color: _category == c
-                                ? AppColors.accent.withOpacity(0.4)
+                                ? AppColors.accent.withValues(alpha: 0.4)
                                 : AppColors.b2,
                           ),
                         ),

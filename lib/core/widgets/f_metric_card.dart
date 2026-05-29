@@ -69,20 +69,12 @@ class _FMetricCardState extends State<FMetricCard>
             decoration: BoxDecoration(
               color: _hovered ? AppColors.bg3 : AppColors.bg2,
               borderRadius: AppRadius.lg_,
-              border: Border(
-                top: BorderSide(color: widget.accentColor, width: 3),
-                left: BorderSide(
-                    color: _hovered
-                        ? widget.accentColor.withOpacity(0.3)
-                        : AppColors.b1),
-                right: BorderSide(
-                    color: _hovered
-                        ? widget.accentColor.withOpacity(0.3)
-                        : AppColors.b1),
-                bottom: BorderSide(
-                    color: _hovered
-                        ? widget.accentColor.withOpacity(0.3)
-                        : AppColors.b1),
+              // Uniform border (borderRadius requires it). The accent is shown
+              // by the 32px bar inside, not a top-stripe border.
+              border: Border.all(
+                color: _hovered
+                    ? widget.accentColor.withValues(alpha: 0.4)
+                    : AppColors.b1,
               ),
               boxShadow:
                   _hovered ? AppShadows.accent(widget.accentColor) : [],

@@ -71,7 +71,7 @@ class _DeptCard extends StatelessWidget {
                 width: 28,
                 height: 28,
                 decoration: BoxDecoration(
-                  color: dept.color.withOpacity(0.15),
+                  color: dept.color.withValues(alpha: 0.15),
                   borderRadius: AppRadius.sm_,
                 ),
                 child: Icon(dept.icon, color: dept.color, size: 14),

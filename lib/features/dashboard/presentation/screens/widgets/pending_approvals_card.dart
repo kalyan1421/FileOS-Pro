@@ -43,7 +43,7 @@ class PendingApprovalsCard extends ConsumerWidget {
             for (var i = 0; i < approvals.length; i++) ...[
               _ApprovalTile(approval: approvals[i]),
               if (i < approvals.length - 1)
-                const Divider(color: AppColors.b1, height: 1),
+                Divider(color: AppColors.b1, height: 1),
             ],
         ],
       ),
@@ -105,7 +105,7 @@ class _ApprovalTile extends ConsumerWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: _urgencyColor().withOpacity(0.15),
+                    color: _urgencyColor().withValues(alpha: 0.15),
                     borderRadius: AppRadius.pill_,
                   ),
                   child: Text(approval.urgency.toUpperCase(),

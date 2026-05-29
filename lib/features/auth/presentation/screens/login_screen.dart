@@ -185,12 +185,12 @@ class _DemoBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.amberBg,
         borderRadius: AppRadius.md_,
-        border: Border.all(color: AppColors.amber.withOpacity(0.3)),
+        border: Border.all(color: AppColors.amber.withValues(alpha: 0.3)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(AppIcons.info, color: AppColors.amber, size: 16),
+          Icon(AppIcons.info, color: AppColors.amber, size: 16),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -230,12 +230,12 @@ class _ErrorBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.redBg,
         borderRadius: AppRadius.md_,
-        border: Border.all(color: AppColors.red.withOpacity(0.3)),
+        border: Border.all(color: AppColors.red.withValues(alpha: 0.3)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(AppIcons.error, color: AppColors.red, size: 16),
+          Icon(AppIcons.error, color: AppColors.red, size: 16),
           const SizedBox(width: 8),
           Expanded(
             child: Text(message,
@@ -254,11 +254,11 @@ class _Divider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.b1, height: 1)),
+        Expanded(child: Divider(color: AppColors.b1, height: 1)),
         const SizedBox(width: 12),
         Text('OR', style: AppTextStyles.labelSm),
         const SizedBox(width: 12),
-        const Expanded(child: Divider(color: AppColors.b1, height: 1)),
+        Expanded(child: Divider(color: AppColors.b1, height: 1)),
       ],
     );
   }

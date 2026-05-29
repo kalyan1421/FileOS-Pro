@@ -145,7 +145,7 @@ class _AdminScreenState extends State<AdminScreen> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
               child: switch (_tab) {
-                _Tab.users => _UsersTab(users: _users),
+                _Tab.users => const _UsersTab(users: _users),
                 _Tab.thresholds => _ThresholdsTab(),
                 _Tab.notifications => _NotificationsTab(),
                 _Tab.audit => _AuditTab(),
@@ -181,11 +181,11 @@ class _Pill extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
-            color: active ? AppColors.accent.withOpacity(0.18) : AppColors.bg2,
+            color: active ? AppColors.accent.withValues(alpha: 0.18) : AppColors.bg2,
             borderRadius: AppRadius.md_,
             border: Border.all(
                 color: active
-                    ? AppColors.accent.withOpacity(0.3)
+                    ? AppColors.accent.withValues(alpha: 0.3)
                     : AppColors.b1),
           ),
           child: Row(
@@ -235,10 +235,10 @@ class _UsersTab extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: _roleColor(entry.key).withOpacity(0.15),
+                  color: _roleColor(entry.key).withValues(alpha: 0.15),
                   borderRadius: AppRadius.pill_,
                   border: Border.all(
-                      color: _roleColor(entry.key).withOpacity(0.3)),
+                      color: _roleColor(entry.key).withValues(alpha: 0.3)),
                 ),
                 child: Text(
                   '${entry.key.replaceAll('_', ' ').toUpperCase()}: ${entry.value}',
@@ -261,8 +261,8 @@ class _UsersTab extends StatelessWidget {
                 color: AppColors.bg3,
                 padding: const EdgeInsets.symmetric(
                     horizontal: 16, vertical: 11),
-                child: Row(
-                  children: const [
+                child: const Row(
+                  children: [
                     Expanded(flex: 4, child: _Cell('User')),
                     Expanded(flex: 3, child: _Cell('Email')),
                     Expanded(flex: 2, child: _Cell('Role')),
@@ -276,7 +276,7 @@ class _UsersTab extends StatelessWidget {
                 Container(
                   color: i.isEven
                       ? Colors.transparent
-                      : AppColors.bg3.withOpacity(0.25),
+                      : AppColors.bg3.withValues(alpha: 0.25),
                   padding: const EdgeInsets.symmetric(
                       horizontal: 16, vertical: 12),
                   child: Row(
@@ -288,7 +288,7 @@ class _UsersTab extends StatelessWidget {
                             CircleAvatar(
                               radius: 14,
                               backgroundColor:
-                                  _roleColor(users[i].role).withOpacity(0.2),
+                                  _roleColor(users[i].role).withValues(alpha: 0.2),
                               child: Text(
                                 users[i].name[0].toUpperCase(),
                                 style: AppTextStyles.label
@@ -337,14 +337,14 @@ class _UsersTab extends StatelessWidget {
                                 tooltip: 'Edit',
                                 visualDensity: VisualDensity.compact,
                                 onPressed: () {},
-                                icon: const Icon(AppIcons.edit,
+                                icon: Icon(AppIcons.edit,
                                     color: AppColors.t2, size: 14),
                               ),
                               IconButton(
                                 tooltip: 'Disable',
                                 visualDensity: VisualDensity.compact,
                                 onPressed: () {},
-                                icon: const Icon(AppIcons.delete,
+                                icon: Icon(AppIcons.delete,
                                     color: AppColors.red, size: 14),
                               ),
                             ],
@@ -375,7 +375,7 @@ class _Cell extends StatelessWidget {
 }
 
 class _ThresholdsTab extends StatelessWidget {
-  static const _thresholds = <(String, double, Color)>[
+  static final _thresholds = <(String, double, Color)>[
     ('HOD auto-approve', 10000, AppColors.accent),
     ('Line Producer ceiling', 100000, AppColors.amber),
     ('Producer ceiling', 1000000, AppColors.deptOrange),
@@ -405,7 +405,7 @@ class _ThresholdsTab extends StatelessWidget {
                       CircleAvatar(
                         radius: 14,
                         backgroundColor:
-                            _thresholds[i].$3.withOpacity(0.2),
+                            _thresholds[i].$3.withValues(alpha: 0.2),
                         child: Text('${i + 1}',
                             style: AppTextStyles.label.copyWith(
                                 color: _thresholds[i].$3)),
@@ -429,7 +429,7 @@ class _ThresholdsTab extends StatelessWidget {
                                 style: AppTextStyles.metricSm
                                     .copyWith(fontSize: 14)),
                             const SizedBox(width: 6),
-                            const Icon(Icons.edit_rounded,
+                            Icon(Icons.edit_rounded,
                                 color: AppColors.t3, size: 12),
                           ],
                         ),
@@ -438,24 +438,24 @@ class _ThresholdsTab extends StatelessWidget {
                   ),
                 ),
                 if (i < _thresholds.length - 1)
-                  const Divider(color: AppColors.b1, height: 1),
+                  Divider(color: AppColors.b1, height: 1),
               ],
             ],
           ),
         ),
         const SizedBox(height: 16),
-        FCard(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+        const FCard(
+          padding: EdgeInsets.fromLTRB(20, 16, 20, 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const FSectionHeader(title: 'Other gates'),
-              const _ToggleRow(
+              FSectionHeader(title: 'Other gates'),
+              _ToggleRow(
                   label: 'Require 2nd approval over ₹50L', value: true),
-              const _ToggleRow(
+              _ToggleRow(
                   label: 'Require Producer call confirmation over ₹10L',
                   value: true),
-              const _ToggleRow(
+              _ToggleRow(
                   label: 'Auto-cancel PO if not paid in 30 days',
                   value: false),
             ],
@@ -489,12 +489,12 @@ class _NotificationsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      children: [
+      children: const [
         FCard(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
+          padding: EdgeInsets.fromLTRB(20, 16, 20, 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: const [
+            children: [
               FSectionHeader(
                   title: 'WhatsApp groups',
                   subtitle:
@@ -511,12 +511,12 @@ class _NotificationsTab extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: 16),
         FCard(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
+          padding: EdgeInsets.fromLTRB(20, 16, 20, 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: const [
+            children: [
               FSectionHeader(title: 'Channels per role'),
               _ChannelRow(
                   role: 'Producer',
@@ -563,7 +563,7 @@ class _GroupRow extends StatelessWidget {
               style: AppTextStyles.body
                   .copyWith(color: AppColors.deptCyan)),
           const SizedBox(width: 10),
-          const Icon(Icons.edit_rounded, color: AppColors.t3, size: 14),
+          Icon(Icons.edit_rounded, color: AppColors.t3, size: 14),
         ],
       ),
     );
@@ -587,9 +587,9 @@ class _ChannelRow extends StatelessWidget {
               padding:
                   const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
-                color: AppColors.accent.withOpacity(0.15),
+                color: AppColors.accent.withValues(alpha: 0.15),
                 borderRadius: AppRadius.pill_,
-                border: Border.all(color: AppColors.accent.withOpacity(0.3)),
+                border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
               ),
               child: Text(ch.toUpperCase(),
                   style: AppTextStyles.labelXs
