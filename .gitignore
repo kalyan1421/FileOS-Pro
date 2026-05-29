@@ -1,0 +1,32 @@
+# Created for Flutter project
+
+# Files and directories created by pub
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# Avoid tracking tool-generated and build-related files
+build/
+
+# Android Studio and VS Code
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.metadata
+
+# Firebase
+.firebase/
+
+# OS-generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
